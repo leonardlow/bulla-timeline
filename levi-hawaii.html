@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Hawaiian Heritage — Levi Low</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: Georgia, serif; background: #f5f0e8; color: #1a1a1a; line-height: 1.6; }
@@ -15,6 +17,8 @@
   header .subtitle { font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; opacity: .7; margin-bottom: .4rem; }
   header h1 { font-size: clamp(1.6rem,5vw,2.6rem); font-weight: normal; margin-bottom: .3rem; }
   header .byline { font-size: .95rem; opacity: .75; font-style: italic; }
+  header .version { font-size: .72rem; opacity: .55; margin-top: .5rem; letter-spacing: .05em; }
+  .star-marker { font-size: 22px; color: #FFD700; text-shadow: 0 0 3px #c08000, 0 0 6px rgba(0,0,0,.4); background: none !important; border: none !important; }
 
   /* TAB NAV */
   .tab-nav {
@@ -111,6 +115,7 @@
   <div class="subtitle">Class Presentation</div>
   <h1>🌺 My Hawaiian Heritage</h1>
   <div class="byline">Levi Laakea Leen Kamahao Low</div>
+  <div class="version">v1.1 · Dec 3, 2026</div>
 </header>
 
 <nav class="tab-nav">
@@ -132,11 +137,13 @@
     <div class="card-body">
       <p>Hawaii is made up of <strong>8 main islands</strong> in the North Pacific, about 2,400 miles from California. They form a chain created by a volcanic hot spot still active today. My family has roots on <strong>four of them</strong>.</p>
       <div class="map-wrap">
-        <iframe
-          src="https://www.openstreetmap.org/export/embed.html?bbox=-160.5%2C18.8%2C-154.7%2C22.4&layer=mapnik"
-          height="260" title="Hawaiian island chain map" loading="lazy"></iframe>
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/f/f6/NASA_Hawaiian_Islands_full_quality.png"
+          alt="NASA satellite image of the Hawaiian island chain"
+          style="width:100%;height:auto;display:block;border-radius:8px;"
+          loading="lazy">
       </div>
-      <p class="map-credit">Map © <a href="https://openstreetmap.org">OpenStreetMap</a> contributors</p>
+      <p class="map-credit">Satellite image: NASA/Goddard Space Flight Center (public domain)</p>
       <p>Islands (NW → SE): <strong>Niʻihau · Kauaʻi · Oʻahu · Molokaʻi · Lānaʻi · Maui · Kahoʻolawe · Hawaiʻi</strong>. My family is on Oʻahu, Kauaʻi, Maui, and the Big Island of Hawaiʻi.</p>
       <div class="fun-fact">🌋 <strong>Fun fact:</strong> The Big Island is still growing — Kīlauea volcano keeps adding new lava to the shoreline. It's the youngest AND largest island in the chain.</div>
     </div>
@@ -194,67 +201,8 @@
     <div class="card-body">
       <p>My Hawaiian roots go back <strong>10 generations</strong> — traced to Kohala on the Big Island in the 1700s. My family settled across Oʻahu from the leeward coast all the way to the windward side.</p>
 
-      <div class="map-wrap">
-        <svg viewBox="0 0 540 420" xmlns="http://www.w3.org/2000/svg">
-          <rect width="540" height="420" fill="#c8e6f5"/>
-
-          <!-- Oahu outline -->
-          <polygon points="335,48 420,118 445,208 416,276 348,330 272,355 190,355 113,338 63,278 43,222 50,148 113,84 220,50"
-            fill="#5aae7a" stroke="#2a7a4a" stroke-width="2.5"/>
-
-          <!-- === FAMILY DOTS (coral, r=5) === -->
-          <circle cx="46" cy="186" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
-          <text x="58" y="190" font-size="10" font-family="sans-serif" fill="#3a1a0a">Makaha</text>
-
-          <circle cx="58" cy="258" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
-          <text x="70" y="262" font-size="10" font-family="sans-serif" fill="#3a1a0a">Nānākuli</text>
-
-          <circle cx="102" cy="328" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
-          <text x="114" y="332" font-size="10" font-family="sans-serif" fill="#3a1a0a">Kapolei</text>
-
-          <circle cx="152" cy="313" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
-          <text x="164" y="311" font-size="10" font-family="sans-serif" fill="#3a1a0a">Waikele</text>
-
-          <circle cx="165" cy="276" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
-          <text x="176" y="273" font-size="10" font-family="sans-serif" fill="#3a1a0a">Kunia</text>
-
-          <circle cx="200" cy="238" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
-          <text x="212" y="242" font-size="10" font-family="sans-serif" fill="#3a1a0a">Wahiawā</text>
-
-          <circle cx="183" cy="343" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
-          <text x="183" y="332" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#3a1a0a">Pearl City</text>
-
-          <circle cx="258" cy="349" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
-          <text x="258" y="368" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#3a1a0a">Honolulu</text>
-
-          <circle cx="285" cy="336" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
-          <text x="298" y="332" font-size="10" font-family="sans-serif" fill="#3a1a0a">Mānoa</text>
-
-          <circle cx="405" cy="182" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
-          <text x="400" y="179" text-anchor="end" font-size="10" font-family="sans-serif" fill="#3a1a0a">Kāneʻohe</text>
-
-          <!-- === YELLOW STARS — parents' hometowns === -->
-
-          <!-- WAIANAE (Dad / Leonard) -->
-          <text x="43" y="225" font-size="24" text-anchor="middle" dominant-baseline="central"
-            fill="#FFD700" stroke="#c08000" stroke-width="0.7" font-family="sans-serif">★</text>
-          <text x="62" y="221" font-size="12" font-weight="bold" font-family="sans-serif" fill="#7a5000">Waiʻanae</text>
-          <text x="62" y="236" font-size="10" font-family="sans-serif" fill="#7a5000" font-style="italic">Dad's hometown</text>
-
-          <!-- KAHUKU (Mom / Halani) -->
-          <text x="335" y="52" font-size="24" text-anchor="middle" dominant-baseline="central"
-            fill="#FFD700" stroke="#c08000" stroke-width="0.7" font-family="sans-serif">★</text>
-          <text x="352" y="48" font-size="12" font-weight="bold" font-family="sans-serif" fill="#7a5000">Kahuku</text>
-          <text x="352" y="63" font-size="10" font-family="sans-serif" fill="#7a5000" font-style="italic">Mom's hometown</text>
-
-          <!-- Compass -->
-          <text x="510" y="18" text-anchor="middle" font-size="13" fill="#4a7a9a" font-family="sans-serif" font-weight="bold">N</text>
-          <line x1="510" y1="20" x2="510" y2="34" stroke="#4a7a9a" stroke-width="2"/>
-
-          <!-- Island label (subtle) -->
-          <text x="300" y="210" text-anchor="middle" font-size="14" fill="#1a4a2a" font-family="Georgia,serif" opacity=".2">Oʻahu</text>
-        </svg>
-      </div>
+      <div id="oahu-map" style="height:380px;border-radius:8px;overflow:hidden;margin:.7rem 0;"></div>
+      <p class="map-credit">Satellite imagery © Esri · Map © OpenStreetMap contributors · Tap a pin for details</p>
 
       <div class="map-legend">
         <span><span class="leg-star">★</span> Dad's hometown (Waiʻanae)</span>
@@ -552,16 +500,65 @@
 </div><!-- /sections -->
 </div><!-- /culture tab -->
 
-<footer>Made with aloha for Levi Laakea Low · 2026</footer>
+<footer>Made with aloha for Levi Laakea Low · v1.1 · Dec 3, 2026</footer>
 
 <script>
+// Tab switching
 function showTab(id, btn) {
   document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'heritage' && window._oahuMap) window._oahuMap.invalidateSize();
 }
+
+// Oahu satellite map
+(function() {
+  var map = L.map('oahu-map', { scrollWheelZoom: false, tap: false })
+              .setView([21.47, -157.98], 10);
+  window._oahuMap = map;
+
+  // Satellite tiles (Esri World Imagery — free)
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles © Esri', maxZoom: 18
+  }).addTo(map);
+
+  // Yellow star icon for parents' hometowns
+  var starIcon = L.divIcon({
+    html: '★', className: 'star-marker',
+    iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -14]
+  });
+
+  // Coral dot icon for other family
+  var dotIcon = L.divIcon({
+    html: '<div style="width:11px;height:11px;background:#e08060;border-radius:50%;border:2px solid white;box-shadow:0 1px 3px rgba(0,0,0,.4);"></div>',
+    className: '', iconSize: [11, 11], iconAnchor: [5, 5], popupAnchor: [0, -6]
+  });
+
+  // Parents' hometowns — yellow stars
+  L.marker([21.447, -158.185], {icon: starIcon}).addTo(map)
+    .bindPopup('<b>Waiʻanae</b><br><i>Dad\'s hometown</i>');
+  L.marker([21.682, -157.953], {icon: starIcon}).addTo(map)
+    .bindPopup('<b>Kahuku</b><br><i>Mom\'s hometown</i>');
+
+  // Other family locations — coral dots
+  [
+    ['Makaha',      21.472, -158.212],
+    ['Nānākuli',    21.388, -158.148],
+    ['Kapolei',     21.336, -158.047],
+    ['Waikele',     21.389, -158.019],
+    ['Kunia',       21.420, -158.040],
+    ['Wahiawā',     21.502, -158.024],
+    ['Pearl City',  21.397, -157.970],
+    ['Honolulu',    21.307, -157.858],
+    ['Mānoa',       21.312, -157.820],
+    ['Kāneʻohe',   21.402, -157.800]
+  ].forEach(function(f) {
+    L.marker([f[1], f[2]], {icon: dotIcon}).addTo(map)
+     .bindPopup('<b>' + f[0] + '</b>');
+  });
+})();
 </script>
 </body>
 </html>
