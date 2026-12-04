@@ -17,28 +17,17 @@
   header .subtitle { font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; opacity: .7; margin-bottom: .4rem; }
   header h1 { font-size: clamp(1.6rem,5vw,2.6rem); font-weight: normal; margin-bottom: .3rem; }
   header .byline { font-size: .95rem; opacity: .75; font-style: italic; }
-  header .version { font-size: .72rem; opacity: .55; margin-top: .5rem; letter-spacing: .05em; }
-  .star-marker { font-size: 22px; color: #FFD700; text-shadow: 0 0 3px #c08000, 0 0 6px rgba(0,0,0,.4); background: none !important; border: none !important; }
+  header .version { font-size: .72rem; opacity: .5; margin-top: .4rem; letter-spacing: .05em; }
 
-  /* TAB NAV */
-  .tab-nav {
-    position: sticky; top: 0; z-index: 100;
-    display: flex; border-bottom: 2px solid #d0c8b8;
-    background: #f5f0e8;
-  }
-  .tab-btn {
-    flex: 1; padding: .7rem .5rem; border: none; background: transparent;
-    font-size: 1rem; font-family: Georgia, serif; cursor: pointer;
-    border-bottom: 3px solid transparent; color: #666; transition: all .2s;
-  }
+  /* TABS */
+  .tab-nav { position: sticky; top: 0; z-index: 100; display: flex; border-bottom: 2px solid #d0c8b8; background: #f5f0e8; }
+  .tab-btn { flex: 1; padding: .7rem .5rem; border: none; background: transparent; font-size: 1rem; font-family: Georgia, serif; cursor: pointer; border-bottom: 3px solid transparent; color: #666; transition: all .2s; }
   .tab-btn.active { color: #0a4a7a; border-bottom-color: #0a4a7a; font-weight: bold; background: white; }
   .tab-btn:hover:not(.active) { background: #ede8e0; }
-
-  /* TAB CONTENT */
   .tab-content { display: none; }
   .tab-content.active { display: block; }
 
-  /* SHARED SECTION WRAPPER */
+  /* SHARED */
   .sections { max-width: 720px; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: flex; flex-direction: column; gap: 1.1rem; }
 
   /* CARDS */
@@ -51,19 +40,29 @@
   .card-body p { font-size: .93rem; color: #333; margin-bottom: .6rem; }
   .card-body p:last-child { margin-bottom: 0; }
 
+  /* Portrait image inside card body (floats right) */
+  .card-portrait {
+    float: right; width: 110px; border-radius: 6px;
+    margin: 0 0 .6rem 1rem; box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    display: block;
+  }
+
   /* MAPS */
-  .map-wrap { width: 100%; overflow-x: auto; margin: .7rem 0; border-radius: 8px; background: #c8e6f5; }
-  .map-wrap svg { display: block; width: 100%; height: auto; }
-  .map-wrap iframe { display: block; width: 100%; border: none; border-radius: 8px; }
+  .map-wrap { width: 100%; margin: .7rem 0; border-radius: 8px; overflow: hidden; }
+  .map-wrap img { display: block; width: 100%; height: auto; }
   .map-credit { font-size: .7rem; color: #aaa; margin-top: .2rem; }
   .map-credit a { color: #aaa; }
+  .leaflet-map { border-radius: 8px; overflow: hidden; margin: .7rem 0; }
 
   .map-legend { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin-top: .4rem; font-size: .8rem; color: #555; }
   .map-legend span { display: flex; align-items: center; gap: .3rem; }
   .leg-star { font-size: 1rem; color: #FFD700; line-height: 1; text-shadow: 0 0 1px #c08000; }
   .dot-fam { width: 8px; height: 8px; border-radius: 50%; background: #e08060; display: inline-block; }
 
-  /* ISLANDS SIDE-BY-SIDE */
+  /* Leaflet star marker */
+  .star-marker { font-size: 22px; color: #FFD700; text-shadow: 0 0 3px #c08000, 0 0 6px rgba(0,0,0,.4); background: none !important; border: none !important; }
+
+  /* ISLANDS SIDE BY SIDE */
   .island-section { margin-bottom: 1rem; }
   .island-section:last-child { margin-bottom: 0; }
   .island-section h3 { font-size: .93rem; font-weight: bold; color: #0a4a7a; margin-bottom: .4rem; }
@@ -71,7 +70,7 @@
   @media (max-width: 500px) { .islands-row { grid-template-columns: 1fr; } }
 
   /* FUN FACT */
-  .fun-fact { background: #fff8e6; border: 1px solid #f0d080; border-radius: 8px; padding: .6rem .9rem; margin-top: .7rem; font-size: .86rem; color: #5a4000; }
+  .fun-fact { background: #fff8e6; border: 1px solid #f0d080; border-radius: 8px; padding: .6rem .9rem; margin-top: .7rem; font-size: .86rem; color: #5a4000; clear: both; }
   .fun-fact strong { color: #c07000; }
 
   /* FAMILY TREE */
@@ -93,9 +92,15 @@
   @media (max-width: 520px) { .culture-grid { grid-template-columns: 1fr; } }
 
   .c-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  /* Photo-topped culture card */
+  .c-photo-wrap { position: relative; }
+  .c-photo { width: 100%; height: 160px; object-fit: cover; display: block; }
+  .c-num-abs { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,.55); color: white; font-size: .7rem; font-weight: bold; border-radius: 20px; padding: .15rem .55rem; font-family: sans-serif; }
+  /* Emoji-topped culture card (no photo) */
   .c-top { text-align: center; padding: 1.1rem .5rem .7rem; }
   .c-emoji { font-size: 3.4rem; line-height: 1; display: block; margin-bottom: .4rem; }
   .c-num { display: inline-block; background: rgba(0,0,0,.12); color: white; font-size: .7rem; font-weight: bold; border-radius: 20px; padding: .1rem .5rem; font-family: sans-serif; }
+  /* Shared body */
   .c-body { padding: .7rem .85rem .9rem; }
   .c-name { font-size: .95rem; font-weight: bold; color: #1a1a1a; margin-bottom: .35rem; }
   .c-reason { font-size: .8rem; color: #5a4000; font-style: italic; background: #fff8e6; border-left: 3px solid #f0d080; padding: .3rem .55rem; margin-bottom: .4rem; border-radius: 0 4px 4px 0; }
@@ -106,6 +111,7 @@
     .family-row { flex-wrap: wrap; }
     .family-row .detail { margin-left: 0; text-align: left; }
     .terms-grid { grid-template-columns: 1fr; }
+    .card-portrait { width: 85px; }
   }
 </style>
 </head>
@@ -115,7 +121,7 @@
   <div class="subtitle">Class Presentation</div>
   <h1>🌺 My Hawaiian Heritage</h1>
   <div class="byline">Levi Laakea Leen Kamahao Low</div>
-  <div class="version">v1.1 · Dec 3, 2026</div>
+  <div class="version">v1.2 · Dec 3, 2026</div>
 </header>
 
 <nav class="tab-nav">
@@ -138,13 +144,12 @@
       <p>Hawaii is made up of <strong>8 main islands</strong> in the North Pacific, about 2,400 miles from California. They form a chain created by a volcanic hot spot still active today. My family has roots on <strong>four of them</strong>.</p>
       <div class="map-wrap">
         <img
-          src="https://upload.wikimedia.org/wikipedia/commons/f/f6/NASA_Hawaiian_Islands_full_quality.png"
-          alt="NASA satellite image of the Hawaiian island chain"
-          style="width:100%;height:auto;display:block;border-radius:8px;"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/ISS-38_Hawaiian_Island_chain.jpg/1200px-ISS-38_Hawaiian_Island_chain.jpg"
+          alt="Hawaiian island chain photographed from the International Space Station"
           loading="lazy">
       </div>
-      <p class="map-credit">Satellite image: NASA/Goddard Space Flight Center (public domain)</p>
-      <p>Islands (NW → SE): <strong>Niʻihau · Kauaʻi · Oʻahu · Molokaʻi · Lānaʻi · Maui · Kahoʻolawe · Hawaiʻi</strong>. My family is on Oʻahu, Kauaʻi, Maui, and the Big Island of Hawaiʻi.</p>
+      <p class="map-credit">Photo: NASA / ISS Expedition 38 (public domain)</p>
+      <p>Islands (NW → SE): <strong>Niʻihau · Kauaʻi · Oʻahu · Molokaʻi · Lānaʻi · Maui · Kahoʻolawe · Hawaiʻi</strong>. My family is on Oʻahu, Kauaʻi, Maui, and the Big Island.</p>
       <div class="fun-fact">🌋 <strong>Fun fact:</strong> The Big Island is still growing — Kīlauea volcano keeps adding new lava to the shoreline. It's the youngest AND largest island in the chain.</div>
     </div>
   </div>
@@ -157,7 +162,7 @@
       <span class="card-num">2 of 7</span>
     </div>
     <div class="card-body">
-      <p>The first Hawaiians were <strong>Polynesian voyagers</strong> who sailed thousands of miles across open ocean — with no GPS, no maps, just the stars, wind, and waves. They settled Hawaii around 300–600 CE from islands like the Marquesas and Tahiti.</p>
+      <p>The first Hawaiians were <strong>Polynesian voyagers</strong> who sailed thousands of miles across open ocean — with no GPS, no maps, just the stars, wind, and waves. They settled Hawaii around 300–600 CE from the Marquesas and Tahiti.</p>
       <p>By the time Europeans arrived in 1778, Hawaii had a rich culture with its own language, farming, music, and system of chiefs called <em>aliʻi</em>.</p>
       <div class="fun-fact">🌟 <strong>Fun fact:</strong> Ancient Hawaiian navigators could read the ocean's temperature and color to know how far they were from land — even without seeing it. Among the greatest sailors in history.</div>
     </div>
@@ -171,6 +176,10 @@
       <span class="card-num">3 of 7</span>
     </div>
     <div class="card-body">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Louis_Choris_%281795-1828%29_-_Kamehameha%2C_King_of_the_Sandwich_Islands_by_Louis_Choris%2C_%28Russian%29%2C_pen_and_watercolor.jpg/300px-Louis_Choris_%281795-1828%29_-_Kamehameha%2C_King_of_the_Sandwich_Islands_by_Louis_Choris%2C_%28Russian%29%2C_pen_and_watercolor.jpg"
+        alt="Portrait of Kamehameha I by Louis Choris, 1816"
+        class="card-portrait" loading="lazy">
       <p><strong>Kamehameha I</strong> was born on the Big Island around 1758. He united all eight Hawaiian Islands under one ruler for the first time — through battles, strategy, and smart alliances. He became the first King of Hawaiʻi around 1810.</p>
       <p>His statue stands in front of the Hawaiʻi Supreme Court, and June 11th is still a state holiday in his honor.</p>
       <div class="fun-fact">⚔️ <strong>Fun fact:</strong> Legend says young Kamehameha moved a 3,000-pound lava rock called the <em>Naha Stone</em> — something only the greatest chiefs could do. He used it to prove his power.</div>
@@ -185,13 +194,17 @@
       <span class="card-num">4 of 7</span>
     </div>
     <div class="card-body">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Liliuokalani%2C_c._1891.jpg/300px-Liliuokalani%2C_c._1891.jpg"
+        alt="Portrait of Queen Liliuokalani, c. 1891"
+        class="card-portrait" loading="lazy">
       <p><strong>Queen Liliʻuokalani</strong> was Hawaiʻi's only queen and its last monarch. Born in Honolulu in 1838, she became queen in 1891. In 1893, American businessmen with U.S. Marine support forced her to give up her throne to avoid war and bloodshed.</p>
       <p>Hawaiʻi became a U.S. territory in 1898 and the 50th state in 1959.</p>
       <div class="fun-fact">🎵 <strong>Fun fact:</strong> She wrote over 160 songs, including <em>Aloha ʻOe</em> — still one of Hawaiʻi's most beloved songs. She composed it as a farewell to the land she loved.</div>
     </div>
   </div>
 
-  <!-- 5: My Family (Oahu — 12 locations, yellow stars) -->
+  <!-- 5: My Family (Oahu Leaflet satellite map) -->
   <div class="card">
     <div class="card-header">
       <span class="card-icon">🌺</span>
@@ -201,7 +214,7 @@
     <div class="card-body">
       <p>My Hawaiian roots go back <strong>10 generations</strong> — traced to Kohala on the Big Island in the 1700s. My family settled across Oʻahu from the leeward coast all the way to the windward side.</p>
 
-      <div id="oahu-map" style="height:380px;border-radius:8px;overflow:hidden;margin:.7rem 0;"></div>
+      <div id="oahu-map" class="leaflet-map" style="height:380px;"></div>
       <p class="map-credit">Satellite imagery © Esri · Map © OpenStreetMap contributors · Tap a pin for details</p>
 
       <div class="map-legend">
@@ -247,94 +260,23 @@
       <p>Our ʻohana doesn't stop at Oʻahu — we have family on <strong>Kauaʻi, Maui, and the Big Island</strong> too.</p>
 
       <div class="islands-row">
-        <!-- KAUAI -->
         <div class="island-section">
           <h3>🌿 Kauaʻi (4 towns)</h3>
-          <div class="map-wrap">
-            <svg viewBox="0 0 300 272" xmlns="http://www.w3.org/2000/svg">
-              <rect width="300" height="272" fill="#c8e6f5"/>
-              <polygon points="148,24 196,38 236,70 258,118 258,165 236,208 196,236 148,248 102,236 62,208 42,165 42,118 62,70 102,38"
-                fill="#5aae7a" stroke="#2a7a4a" stroke-width="2"/>
-              <!-- Kapa'a (east) -->
-              <circle cx="244" cy="128" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
-              <text x="238" y="125" text-anchor="end" font-size="10" font-family="sans-serif" fill="#3a1a0a">Kapaʻa</text>
-              <!-- Lihue (SE) -->
-              <circle cx="246" cy="162" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
-              <text x="240" y="159" text-anchor="end" font-size="10" font-family="sans-serif" fill="#3a1a0a">Līhuʻe</text>
-              <!-- Koloa (south) -->
-              <circle cx="192" cy="230" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
-              <text x="192" y="220" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#3a1a0a">Kōloa</text>
-              <!-- Waimea (SW) -->
-              <circle cx="58" cy="190" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
-              <text x="74" y="194" font-size="10" font-family="sans-serif" fill="#3a1a0a">Waimea</text>
-              <text x="150" y="140" text-anchor="middle" font-size="13" fill="#1a4a2a" font-family="Georgia,serif" opacity=".25">Kauaʻi</text>
-              <text x="280" y="16" text-anchor="middle" font-size="11" fill="#4a7a9a" font-family="sans-serif">N</text>
-              <line x1="280" y1="18" x2="280" y2="28" stroke="#4a7a9a" stroke-width="1.5"/>
-            </svg>
-          </div>
+          <div id="kauai-map" class="leaflet-map" style="height:250px;"></div>
         </div>
-
-        <!-- MAUI -->
         <div class="island-section">
           <h3>🌺 Maui (4 towns)</h3>
-          <div class="map-wrap">
-            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
-              <rect width="420" height="300" fill="#c8e6f5"/>
-              <!-- West Maui lobe -->
-              <polygon points="58,78 92,42 138,38 174,62 182,108 170,152 140,172 108,182 78,172 52,148 42,112"
-                fill="#5aae7a" stroke="#2a7a4a" stroke-width="2"/>
-              <!-- East Maui lobe (Haleakala) -->
-              <polygon points="178,100 224,62 270,48 318,52 362,78 390,122 392,172 368,218 328,252 282,268 236,264 192,246 174,210 165,162 178,118"
-                fill="#5aae7a" stroke="#2a7a4a" stroke-width="2"/>
-              <!-- Lahaina (NW west Maui) -->
-              <circle cx="47" cy="100" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
-              <text x="62" y="104" font-size="10" font-family="sans-serif" fill="#3a1a0a">Lāhainā</text>
-              <!-- Waiehu (north, near isthmus) -->
-              <circle cx="182" cy="82" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
-              <text x="197" y="80" font-size="10" font-family="sans-serif" fill="#3a1a0a">Waiehu</text>
-              <!-- Kahului (isthmus/airport) -->
-              <circle cx="220" cy="118" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
-              <text x="234" y="122" font-size="10" font-family="sans-serif" fill="#3a1a0a">Kahului</text>
-              <!-- Kihei (south coast) -->
-              <circle cx="216" cy="188" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
-              <text x="230" y="192" font-size="10" font-family="sans-serif" fill="#3a1a0a">Kīhei</text>
-              <text x="284" y="162" text-anchor="middle" font-size="13" fill="#1a4a2a" font-family="Georgia,serif" opacity=".25">Maui</text>
-              <text x="400" y="16" text-anchor="middle" font-size="11" fill="#4a7a9a" font-family="sans-serif">N</text>
-              <line x1="400" y1="18" x2="400" y2="28" stroke="#4a7a9a" stroke-width="1.5"/>
-            </svg>
-          </div>
+          <div id="maui-map" class="leaflet-map" style="height:250px;"></div>
         </div>
       </div>
 
-      <!-- BIG ISLAND full width -->
       <div class="island-section">
-        <h3>🌋 Hawaiʻi — Big Island (3 towns)</h3>
-        <div class="map-wrap">
-          <svg viewBox="0 0 500 390" xmlns="http://www.w3.org/2000/svg">
-            <rect width="500" height="390" fill="#c8e6f5"/>
-            <polygon points="248,20 332,48 390,122 418,200 406,282 358,342 288,378 212,378 142,342 94,282 82,200 110,122 168,48"
-              fill="#5aae7a" stroke="#2a7a4a" stroke-width="2.5"/>
-            <!-- Waimea (north central interior) -->
-            <circle cx="270" cy="112" r="7" fill="#e08060" stroke="white" stroke-width="2"/>
-            <text x="284" y="116" font-size="11" font-family="sans-serif" fill="#3a1a0a">Waimea</text>
-            <!-- Hilo (east coast) -->
-            <circle cx="402" cy="210" r="7" fill="#e08060" stroke="white" stroke-width="2"/>
-            <text x="396" y="207" text-anchor="end" font-size="11" font-family="sans-serif" fill="#3a1a0a">Hilo</text>
-            <!-- Kona (west coast) -->
-            <circle cx="92" cy="215" r="7" fill="#e08060" stroke="white" stroke-width="2"/>
-            <text x="108" y="219" font-size="11" font-family="sans-serif" fill="#3a1a0a">Kona</text>
-            <!-- Grandparents callout -->
-            <rect x="168" y="192" width="164" height="40" rx="6" fill="white" fill-opacity=".8" stroke="#2a7a4a" stroke-width="1"/>
-            <text x="250" y="208" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#0a4a7a" font-weight="bold">Grandparents moved here</text>
-            <text x="250" y="224" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#444">Leonard Sr. &amp; Rowena Low</text>
-            <text x="250" y="300" text-anchor="middle" font-size="14" fill="#1a4a2a" font-family="Georgia,serif" opacity=".2">Hawaiʻi</text>
-            <text x="475" y="20" text-anchor="middle" font-size="13" fill="#4a7a9a" font-family="sans-serif" font-weight="bold">N</text>
-            <line x1="475" y1="22" x2="475" y2="36" stroke="#4a7a9a" stroke-width="2"/>
-          </svg>
-        </div>
+        <h3>🌋 Hawaiʻi — Big Island (3 towns + grandparents)</h3>
+        <div id="big-island-map" class="leaflet-map" style="height:300px;"></div>
       </div>
 
-      <div class="fun-fact">🤙 <strong>Fun fact:</strong> No matter which Hawaiian island you're on, you're never more than about 30 miles from the ocean — which is why the sea is so central to Hawaiian culture, food, and identity.</div>
+      <p class="map-credit">Satellite imagery © Esri · Tap a pin for the town name</p>
+      <div class="fun-fact">🤙 <strong>Fun fact:</strong> No matter which Hawaiian island you're on, you're never more than about 30 miles from the ocean — which is why the sea is so central to Hawaiian culture and life.</div>
     </div>
   </div>
 
@@ -360,7 +302,7 @@
     </div>
   </div>
 
-</div><!-- /sections -->
+</div>
 </div><!-- /heritage tab -->
 
 
@@ -374,18 +316,19 @@
 
     <!-- 1: Spam Musubi -->
     <div class="c-card">
-      <div class="c-top" style="background:#ffe8e8;">
-        <span class="c-emoji">🍙</span>
-        <span class="c-num" style="background:#c0392b;">#1</span>
+      <div class="c-photo-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Homemade_Spam_Musubi.jpg/400px-Homemade_Spam_Musubi.jpg"
+          class="c-photo" alt="Spam musubi" loading="lazy">
+        <span class="c-num-abs">#1</span>
       </div>
       <div class="c-body">
         <div class="c-name">Spam Musubi</div>
         <div class="c-reason">"Cultural food I love with all my heart"</div>
-        <div class="c-desc">Rice, Spam, and nori (seaweed) wrapped together. It's everywhere in Hawaiʻi — gas stations, lunch boxes, family parties. Simple, local, and delicious.</div>
+        <div class="c-desc">Rice, Spam, and nori (seaweed) wrapped together. It's everywhere in Hawaiʻi — gas stations, lunch boxes, family parties. Simple, local, iconic.</div>
       </div>
     </div>
 
-    <!-- 2: Family Photo -->
+    <!-- 2: Family Photo (personal — emoji) -->
     <div class="c-card">
       <div class="c-top" style="background:#e6f0ff;">
         <span class="c-emoji">👨‍👩‍👧‍👦</span>
@@ -394,49 +337,52 @@
       <div class="c-body">
         <div class="c-name">Family Photo</div>
         <div class="c-reason">"Hawaiians value family A LOT"</div>
-        <div class="c-desc">ʻOhana is the center of Hawaiian life. We look after each other and keep our stories alive across generations — all the way back 10 generations in our family.</div>
+        <div class="c-desc">ʻOhana is the center of Hawaiian life. We look after each other and keep our stories alive — all the way back 10 generations in our family.</div>
       </div>
     </div>
 
     <!-- 3: Kalua Pig -->
     <div class="c-card">
-      <div class="c-top" style="background:#fff4e6;">
-        <span class="c-emoji">🐷</span>
-        <span class="c-num" style="background:#d97706;">#3</span>
+      <div class="c-photo-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Roasted_puaa.jpg/400px-Roasted_puaa.jpg"
+          class="c-photo" alt="Kalua pig" loading="lazy">
+        <span class="c-num-abs">#3</span>
       </div>
       <div class="c-body">
         <div class="c-name">Kalua Pig</div>
         <div class="c-reason">"Cultural food I think is mild but very cultural"</div>
-        <div class="c-desc">Slow-cooked pulled pork — the centerpiece of every Hawaiian luau. The flavors come from hours of cooking underground in a pit called an imu.</div>
+        <div class="c-desc">Slow-cooked pulled pork — the centerpiece of every Hawaiian luau. The flavors come from hours of cooking underground in an imu.</div>
       </div>
     </div>
 
-    <!-- 4: Imu (Pig Ritual) -->
+    <!-- 4: Imu -->
     <div class="c-card">
-      <div class="c-top" style="background:#fff0e0;">
-        <span class="c-emoji">🔥</span>
-        <span class="c-num" style="background:#ea580c;">#4</span>
+      <div class="c-photo-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Preparing_Hawaiian_imu%2C_to_cook_pig_overnight%2C_on_Oahu%2C_Hawaii.jpg/400px-Preparing_Hawaiian_imu%2C_to_cook_pig_overnight%2C_on_Oahu%2C_Hawaii.jpg"
+          class="c-photo" alt="Preparing Hawaiian imu" loading="lazy">
+        <span class="c-num-abs">#4</span>
       </div>
       <div class="c-body">
         <div class="c-name">Imu — The Underground Oven</div>
         <div class="c-reason">"Pig ritual thing"</div>
-        <div class="c-desc">A pit dug in the ground, lined with hot lava rocks and banana leaves. The whole pig cooks inside for 6–8 hours. Opening the imu is a ceremony and a celebration.</div>
+        <div class="c-desc">A pit lined with hot lava rocks and banana leaves. The whole pig cooks inside for 6–8 hours. Opening the imu is a ceremony and a celebration.</div>
       </div>
     </div>
 
-    <!-- 5: Banana -->
+    <!-- 5: Manapua -->
     <div class="c-card">
-      <div class="c-top" style="background:#fffbe6;">
-        <span class="c-emoji">🍌</span>
-        <span class="c-num" style="background:#ca8a04;">#5</span>
+      <div class="c-photo-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mnpa.jpg/400px-Mnpa.jpg"
+          class="c-photo" alt="Manapua" loading="lazy">
+        <span class="c-num-abs">#5</span>
       </div>
       <div class="c-body">
-        <div class="c-name">Banana (Maiʻa)</div>
-        <div class="c-desc">Bananas were brought to Hawaiʻi by the first Polynesian settlers over 1,000 years ago. Used in cooking, healing, and offerings — they're woven into daily Hawaiian life.</div>
+        <div class="c-name">Manapua</div>
+        <div class="c-desc">Hawaii's version of char siu bao — a fluffy steamed bun filled with sweet roasted pork. Brought by Chinese plantation workers and adopted as a local staple. Found at every bakery and food truck on the island.</div>
       </div>
     </div>
 
-    <!-- 6: Map of Islands -->
+    <!-- 6: Map of Islands (emoji) -->
     <div class="c-card">
       <div class="c-top" style="background:#e6f8ff;">
         <span class="c-emoji">🗺️</span>
@@ -450,29 +396,32 @@
 
     <!-- 7: Hawaiian Weapons -->
     <div class="c-card">
-      <div class="c-top" style="background:#f0ffe8;">
-        <span class="c-emoji">⚔️</span>
-        <span class="c-num" style="background:#16a34a;">#7</span>
+      <div class="c-photo-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Leiomano.jpg/400px-Leiomano.jpg"
+          class="c-photo" alt="Leiomano — Hawaiian shark tooth club" loading="lazy">
+        <span class="c-num-abs">#7</span>
       </div>
       <div class="c-body">
         <div class="c-name">Hawaiian Weapons</div>
-        <div class="c-desc">Traditional weapons include the <strong>leiomano</strong> (shark-tooth club), <strong>ihe</strong> (spear), and <strong>newa</strong> (war club). Warriors trained from youth — skill was a sign of honor and discipline.</div>
+        <div class="c-desc">The <strong>leiomano</strong> — a club edged with shark teeth — was one of the most feared Hawaiian weapons. Warriors trained from youth. Skill and strength were signs of honor and discipline.</div>
       </div>
     </div>
 
     <!-- 8: Brother Iz -->
     <div class="c-card">
-      <div class="c-top" style="background:#f0f0ff;">
-        <span class="c-emoji">🎸</span>
-        <span class="c-num" style="background:#7c3aed;">#8</span>
+      <div class="c-photo-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/7/79/Israel_Kamakawiwo%CA%BBole.jpg/400px-Israel_Kamakawiwo%CA%BBole.jpg"
+          class="c-photo" alt="Israel Kamakawiwoole (Brother Iz)" loading="lazy"
+          style="object-position: top;">
+        <span class="c-num-abs">#8</span>
       </div>
       <div class="c-body">
         <div class="c-name">Brother Iz</div>
-        <div class="c-desc"><strong>Israel Kamakawiwoʻole</strong> — beloved Hawaiian musician. His gentle voice and ukulele made Hawaiian music famous worldwide. His version of <em>Somewhere Over the Rainbow</em> is iconic. He represented Hawaiian pride and aloha.</div>
+        <div class="c-desc"><strong>Israel Kamakawiwoʻole</strong> — beloved Hawaiian musician. His gentle voice and ukulele made Hawaiian music famous worldwide. His <em>Somewhere Over the Rainbow</em> is iconic. He represented Hawaiian pride.</div>
       </div>
     </div>
 
-    <!-- 9: MBDTF -->
+    <!-- 9: MBDTF (emoji — album art is copyrighted) -->
     <div class="c-card">
       <div class="c-top" style="background:#f5f0ff;">
         <span class="c-emoji">🎧</span>
@@ -480,15 +429,20 @@
       </div>
       <div class="c-body">
         <div class="c-name">MBDTF — Kanye West</div>
-        <div class="c-desc"><em>My Beautiful Dark Twisted Fantasy</em> (2010). After the Taylor Swift VMA incident, Kanye retreated to <strong>Honolulu, Hawaiʻi</strong> to record this album. One of the most acclaimed albums ever made — and it was born in our home state.</div>
+        <div class="c-desc"><em>My Beautiful Dark Twisted Fantasy</em> (2010). After the Taylor Swift VMA incident, Kanye retreated to <strong>Honolulu, Hawaiʻi</strong> to record it. One of the most acclaimed albums ever — born in our home state.</div>
       </div>
     </div>
 
-    <!-- 10: Kamehameha & Liliuokalani -->
+    <!-- 10: King & Queen (dual portrait) -->
     <div class="c-card">
-      <div class="c-top" style="background:#fff8e6;">
-        <span class="c-emoji">👑</span>
-        <span class="c-num" style="background:#b45309;">#10</span>
+      <div class="c-photo-wrap">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Louis_Choris_%281795-1828%29_-_Kamehameha%2C_King_of_the_Sandwich_Islands_by_Louis_Choris%2C_%28Russian%29%2C_pen_and_watercolor.jpg/300px-Louis_Choris_%281795-1828%29_-_Kamehameha%2C_King_of_the_Sandwich_Islands_by_Louis_Choris%2C_%28Russian%29%2C_pen_and_watercolor.jpg"
+            style="width:100%;height:160px;object-fit:cover;object-position:top;display:block;" alt="Kamehameha I" loading="lazy">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Liliuokalani%2C_c._1891.jpg/300px-Liliuokalani%2C_c._1891.jpg"
+            style="width:100%;height:160px;object-fit:cover;object-position:top;display:block;" alt="Queen Liliuokalani" loading="lazy">
+        </div>
+        <span class="c-num-abs">#10</span>
       </div>
       <div class="c-body">
         <div class="c-name">King Kamehameha &amp; Queen Liliʻuokalani</div>
@@ -497,10 +451,10 @@
     </div>
 
   </div><!-- /culture-grid -->
-</div><!-- /sections -->
+</div>
 </div><!-- /culture tab -->
 
-<footer>Made with aloha for Levi Laakea Low · v1.1 · Dec 3, 2026</footer>
+<footer>Made with aloha for Levi Laakea Low · v1.2 · Dec 3, 2026</footer>
 
 <script>
 // Tab switching
@@ -510,54 +464,102 @@ function showTab(id, btn) {
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  if (id === 'heritage' && window._oahuMap) window._oahuMap.invalidateSize();
+  if (id === 'heritage') {
+    setTimeout(function() {
+      [window._oahuMap, window._kauaiMap, window._mauiMap, window._bigIslandMap]
+        .forEach(function(m) { if (m) m.invalidateSize(); });
+    }, 100);
+  }
 }
 
-// Oahu satellite map
+// Shared tile layer factory
+function satTiles() {
+  return L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    { attribution: 'Tiles © Esri', maxZoom: 18 }
+  );
+}
+
+// Shared icons
+var starIcon = L.divIcon({ html: '★', className: 'star-marker', iconSize: [24,24], iconAnchor: [12,12], popupAnchor: [0,-14] });
+var dotIcon  = L.divIcon({
+  html: '<div style="width:11px;height:11px;background:#e08060;border-radius:50%;border:2px solid white;box-shadow:0 1px 3px rgba(0,0,0,.4);"></div>',
+  className: '', iconSize: [11,11], iconAnchor: [5,5], popupAnchor: [0,-6]
+});
+var grandIcon = L.divIcon({
+  html: '<div style="width:13px;height:13px;background:#0a4a7a;border-radius:50%;border:2px solid white;box-shadow:0 1px 3px rgba(0,0,0,.4);"></div>',
+  className: '', iconSize: [13,13], iconAnchor: [6,6], popupAnchor: [0,-7]
+});
+
+// Helper: add dot markers
+function addDots(map, locs, icon) {
+  locs.forEach(function(f) {
+    L.marker([f[1], f[2]], {icon: icon || dotIcon}).addTo(map).bindPopup('<b>' + f[0] + '</b>');
+  });
+}
+
+// === OAHU MAP ===
 (function() {
-  var map = L.map('oahu-map', { scrollWheelZoom: false, tap: false })
-              .setView([21.47, -157.98], 10);
+  var map = L.map('oahu-map', { scrollWheelZoom: false, tap: false }).setView([21.47, -157.98], 10);
   window._oahuMap = map;
+  satTiles().addTo(map);
 
-  // Satellite tiles (Esri World Imagery — free)
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    attribution: 'Tiles © Esri', maxZoom: 18
-  }).addTo(map);
+  // Parent hometown stars
+  L.marker([21.447, -158.185], {icon: starIcon}).addTo(map).bindPopup('<b>Waiʻanae</b><br><i>Dad\'s hometown</i>');
+  L.marker([21.682, -157.953], {icon: starIcon}).addTo(map).bindPopup('<b>Kahuku</b><br><i>Mom\'s hometown</i>');
 
-  // Yellow star icon for parents' hometowns
-  var starIcon = L.divIcon({
-    html: '★', className: 'star-marker',
-    iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -14]
-  });
+  // Other family
+  addDots(map, [
+    ['Makaha',     21.472, -158.212],
+    ['Nānākuli',   21.388, -158.148],
+    ['Kapolei',    21.336, -158.047],
+    ['Waikele',    21.389, -158.019],
+    ['Kunia',      21.420, -158.040],
+    ['Wahiawā',    21.502, -158.024],
+    ['Pearl City', 21.397, -157.970],
+    ['Honolulu',   21.307, -157.858],
+    ['Mānoa',      21.312, -157.820],
+    ['Kāneʻohe',  21.402, -157.800]
+  ]);
+})();
 
-  // Coral dot icon for other family
-  var dotIcon = L.divIcon({
-    html: '<div style="width:11px;height:11px;background:#e08060;border-radius:50%;border:2px solid white;box-shadow:0 1px 3px rgba(0,0,0,.4);"></div>',
-    className: '', iconSize: [11, 11], iconAnchor: [5, 5], popupAnchor: [0, -6]
-  });
+// === KAUAI MAP ===
+(function() {
+  var map = L.map('kauai-map', { scrollWheelZoom: false, tap: false }).setView([22.05, -159.52], 10);
+  window._kauaiMap = map;
+  satTiles().addTo(map);
+  addDots(map, [
+    ['Kapaʻa',  22.075, -159.319],
+    ['Līhuʻe',  21.978, -159.370],
+    ['Kōloa',   21.906, -159.465],
+    ['Waimea',  21.956, -159.675]
+  ]);
+})();
 
-  // Parents' hometowns — yellow stars
-  L.marker([21.447, -158.185], {icon: starIcon}).addTo(map)
-    .bindPopup('<b>Waiʻanae</b><br><i>Dad\'s hometown</i>');
-  L.marker([21.682, -157.953], {icon: starIcon}).addTo(map)
-    .bindPopup('<b>Kahuku</b><br><i>Mom\'s hometown</i>');
+// === MAUI MAP ===
+(function() {
+  var map = L.map('maui-map', { scrollWheelZoom: false, tap: false }).setView([20.80, -156.35], 10);
+  window._mauiMap = map;
+  satTiles().addTo(map);
+  addDots(map, [
+    ['Lāhainā',  20.880, -156.676],
+    ['Waiehu',   20.898, -156.504],
+    ['Kahului',  20.889, -156.474],
+    ['Kīhei',    20.761, -156.446]
+  ]);
+})();
 
-  // Other family locations — coral dots
-  [
-    ['Makaha',      21.472, -158.212],
-    ['Nānākuli',    21.388, -158.148],
-    ['Kapolei',     21.336, -158.047],
-    ['Waikele',     21.389, -158.019],
-    ['Kunia',       21.420, -158.040],
-    ['Wahiawā',     21.502, -158.024],
-    ['Pearl City',  21.397, -157.970],
-    ['Honolulu',    21.307, -157.858],
-    ['Mānoa',       21.312, -157.820],
-    ['Kāneʻohe',   21.402, -157.800]
-  ].forEach(function(f) {
-    L.marker([f[1], f[2]], {icon: dotIcon}).addTo(map)
-     .bindPopup('<b>' + f[0] + '</b>');
-  });
+// === BIG ISLAND MAP ===
+(function() {
+  var map = L.map('big-island-map', { scrollWheelZoom: false, tap: false }).setView([19.75, -155.55], 8);
+  window._bigIslandMap = map;
+  satTiles().addTo(map);
+  // Grandparents (blue dot)
+  L.marker([19.700, -155.090], {icon: grandIcon}).addTo(map).bindPopup('<b>Hilo</b><br><i>Grandparents — Leonard Sr. &amp; Rowena</i>');
+  addDots(map, [
+    ['Waimea',  20.023, -155.669],
+    ['Kona',    19.639, -155.997]
+  ]);
 })();
 </script>
 </body>
