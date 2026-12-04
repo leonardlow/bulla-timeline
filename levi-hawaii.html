@@ -142,13 +142,8 @@
     </div>
     <div class="card-body">
       <p>Hawaii is made up of <strong>8 main islands</strong> in the North Pacific, about 2,400 miles from California. They form a chain created by a volcanic hot spot still active today. My family has roots on <strong>four of them</strong>.</p>
-      <div class="map-wrap">
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/ISS-38_Hawaiian_Island_chain.jpg/1200px-ISS-38_Hawaiian_Island_chain.jpg"
-          alt="Hawaiian island chain photographed from the International Space Station"
-          loading="lazy">
-      </div>
-      <p class="map-credit">Photo: NASA / ISS Expedition 38 (public domain)</p>
+      <div id="chain-map" class="leaflet-map" style="height:300px;"></div>
+      <p class="map-credit">Satellite imagery © Esri</p>
       <p>Islands (NW → SE): <strong>Niʻihau · Kauaʻi · Oʻahu · Molokaʻi · Lānaʻi · Maui · Kahoʻolawe · Hawaiʻi</strong>. My family is on Oʻahu, Kauaʻi, Maui, and the Big Island.</p>
       <div class="fun-fact">🌋 <strong>Fun fact:</strong> The Big Island is still growing — Kīlauea volcano keeps adding new lava to the shoreline. It's the youngest AND largest island in the chain.</div>
     </div>
@@ -177,7 +172,7 @@
     </div>
     <div class="card-body">
       <img
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Louis_Choris_%281795-1828%29_-_Kamehameha%2C_King_of_the_Sandwich_Islands_by_Louis_Choris%2C_%28Russian%29%2C_pen_and_watercolor.jpg/300px-Louis_Choris_%281795-1828%29_-_Kamehameha%2C_King_of_the_Sandwich_Islands_by_Louis_Choris%2C_%28Russian%29%2C_pen_and_watercolor.jpg"
+        src="img/kamehameha.jpg"
         alt="Portrait of Kamehameha I by Louis Choris, 1816"
         class="card-portrait" loading="lazy">
       <p><strong>Kamehameha I</strong> was born on the Big Island around 1758. He united all eight Hawaiian Islands under one ruler for the first time — through battles, strategy, and smart alliances. He became the first King of Hawaiʻi around 1810.</p>
@@ -195,7 +190,7 @@
     </div>
     <div class="card-body">
       <img
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Liliuokalani%2C_c._1891.jpg/300px-Liliuokalani%2C_c._1891.jpg"
+        src="img/liliuokalani.jpg"
         alt="Portrait of Queen Liliuokalani, c. 1891"
         class="card-portrait" loading="lazy">
       <p><strong>Queen Liliʻuokalani</strong> was Hawaiʻi's only queen and its last monarch. Born in Honolulu in 1838, she became queen in 1891. In 1893, American businessmen with U.S. Marine support forced her to give up her throne to avoid war and bloodshed.</p>
@@ -317,7 +312,7 @@
     <!-- 1: Spam Musubi -->
     <div class="c-card">
       <div class="c-photo-wrap">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Homemade_Spam_Musubi.jpg/400px-Homemade_Spam_Musubi.jpg"
+        <img src="img/spam-musubi.jpg"
           class="c-photo" alt="Spam musubi" loading="lazy">
         <span class="c-num-abs">#1</span>
       </div>
@@ -344,7 +339,7 @@
     <!-- 3: Kalua Pig -->
     <div class="c-card">
       <div class="c-photo-wrap">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Roasted_puaa.jpg/400px-Roasted_puaa.jpg"
+        <img src="img/kalua-pig.jpg"
           class="c-photo" alt="Kalua pig" loading="lazy">
         <span class="c-num-abs">#3</span>
       </div>
@@ -358,7 +353,7 @@
     <!-- 4: Imu -->
     <div class="c-card">
       <div class="c-photo-wrap">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Preparing_Hawaiian_imu%2C_to_cook_pig_overnight%2C_on_Oahu%2C_Hawaii.jpg/400px-Preparing_Hawaiian_imu%2C_to_cook_pig_overnight%2C_on_Oahu%2C_Hawaii.jpg"
+        <img src="img/imu.jpg"
           class="c-photo" alt="Preparing Hawaiian imu" loading="lazy">
         <span class="c-num-abs">#4</span>
       </div>
@@ -372,7 +367,7 @@
     <!-- 5: Manapua -->
     <div class="c-card">
       <div class="c-photo-wrap">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mnpa.jpg/400px-Mnpa.jpg"
+        <img src="img/manapua.jpg"
           class="c-photo" alt="Manapua" loading="lazy">
         <span class="c-num-abs">#5</span>
       </div>
@@ -397,7 +392,7 @@
     <!-- 7: Hawaiian Weapons -->
     <div class="c-card">
       <div class="c-photo-wrap">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Leiomano.jpg/400px-Leiomano.jpg"
+        <img src="img/leiomano.jpg"
           class="c-photo" alt="Leiomano — Hawaiian shark tooth club" loading="lazy">
         <span class="c-num-abs">#7</span>
       </div>
@@ -410,7 +405,7 @@
     <!-- 8: Brother Iz -->
     <div class="c-card">
       <div class="c-photo-wrap">
-        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/7/79/Israel_Kamakawiwo%CA%BBole.jpg/400px-Israel_Kamakawiwo%CA%BBole.jpg"
+        <img src="img/iz.jpg"
           class="c-photo" alt="Israel Kamakawiwoole (Brother Iz)" loading="lazy"
           style="object-position: top;">
         <span class="c-num-abs">#8</span>
@@ -437,9 +432,9 @@
     <div class="c-card">
       <div class="c-photo-wrap">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Louis_Choris_%281795-1828%29_-_Kamehameha%2C_King_of_the_Sandwich_Islands_by_Louis_Choris%2C_%28Russian%29%2C_pen_and_watercolor.jpg/300px-Louis_Choris_%281795-1828%29_-_Kamehameha%2C_King_of_the_Sandwich_Islands_by_Louis_Choris%2C_%28Russian%29%2C_pen_and_watercolor.jpg"
+          <img src="img/kamehameha.jpg"
             style="width:100%;height:160px;object-fit:cover;object-position:top;display:block;" alt="Kamehameha I" loading="lazy">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Liliuokalani%2C_c._1891.jpg/300px-Liliuokalani%2C_c._1891.jpg"
+          <img src="img/liliuokalani.jpg"
             style="width:100%;height:160px;object-fit:cover;object-position:top;display:block;" alt="Queen Liliuokalani" loading="lazy">
         </div>
         <span class="c-num-abs">#10</span>
@@ -497,6 +492,13 @@ function addDots(map, locs, icon) {
     L.marker([f[1], f[2]], {icon: icon || dotIcon}).addTo(map).bindPopup('<b>' + f[0] + '</b>');
   });
 }
+
+// === ISLAND CHAIN MAP ===
+(function() {
+  var map = L.map('chain-map', { scrollWheelZoom: false, tap: false }).setView([20.8, -157.5], 7);
+  window._chainMap = map;
+  satTiles().addTo(map);
+})();
 
 // === OAHU MAP ===
 (function() {
