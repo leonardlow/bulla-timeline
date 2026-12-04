@@ -20,7 +20,6 @@
     text-align: center;
     padding: 2.5rem 1.5rem 2rem;
   }
-
   header .subtitle {
     font-size: 0.85rem;
     letter-spacing: 0.15em;
@@ -28,13 +27,11 @@
     opacity: 0.75;
     margin-bottom: 0.5rem;
   }
-
   header h1 {
     font-size: clamp(1.8rem, 5vw, 2.8rem);
     font-weight: normal;
     margin-bottom: 0.4rem;
   }
-
   header .byline {
     font-size: 1rem;
     opacity: 0.8;
@@ -56,7 +53,6 @@
     overflow: hidden;
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   }
-
   .card-header {
     display: flex;
     align-items: center;
@@ -64,68 +60,43 @@
     padding: 1rem 1.25rem 0.75rem;
     border-bottom: 1px solid #eee;
   }
-
   .card-icon { font-size: 1.5rem; line-height: 1; }
-
   .card-header h2 {
     font-size: 1.1rem;
     font-weight: bold;
     color: #0a4a7a;
   }
-
   .card-header .card-num {
     margin-left: auto;
     font-size: 0.75rem;
     color: #aaa;
     font-style: italic;
   }
-
   .card-body {
     padding: 1rem 1.25rem 1.25rem;
   }
-
   .card-body p {
     font-size: 0.95rem;
     color: #333;
     margin-bottom: 0.65rem;
   }
-
   .card-body p:last-child { margin-bottom: 0; }
-
   .card-body ul {
     margin: 0.5rem 0 0.65rem 1.25rem;
     font-size: 0.95rem;
     color: #333;
   }
-
   .card-body ul li { margin-bottom: 0.35rem; }
 
-  /* Islands grid */
-  .islands-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-    gap: 0.5rem;
+  .map-wrap {
+    width: 100%;
+    overflow-x: auto;
     margin: 0.75rem 0;
+    border-radius: 8px;
+    background: #c8e6f5;
   }
+  .map-wrap svg { display: block; }
 
-  .island-pill {
-    background: #e8f4f0;
-    border: 1px solid #b0d8cc;
-    border-radius: 20px;
-    padding: 0.4rem 0.75rem;
-    text-align: center;
-    font-size: 0.85rem;
-    color: #1a5a44;
-  }
-
-  .island-pill.highlight {
-    background: #0a4a7a;
-    border-color: #0a4a7a;
-    color: white;
-    font-weight: bold;
-  }
-
-  /* Fun fact box */
   .fun-fact {
     background: #fff8e6;
     border: 1px solid #f0d080;
@@ -135,17 +106,14 @@
     font-size: 0.88rem;
     color: #5a4000;
   }
-
   .fun-fact strong { color: #c07000; }
 
-  /* Family rows */
   .family-tree {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
     margin: 0.75rem 0;
   }
-
   .family-row {
     display: flex;
     align-items: center;
@@ -155,7 +123,6 @@
     border-radius: 8px;
     border-left: 3px solid #0a4a7a;
   }
-
   .family-row .role {
     font-size: 0.75rem;
     text-transform: uppercase;
@@ -163,13 +130,11 @@
     color: #888;
     min-width: 90px;
   }
-
   .family-row .name {
     font-size: 0.9rem;
     color: #1a1a1a;
     font-weight: bold;
   }
-
   .family-row .detail {
     font-size: 0.8rem;
     color: #666;
@@ -177,26 +142,22 @@
     text-align: right;
   }
 
-  /* Key terms */
   .terms-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.5rem;
     margin-top: 0.5rem;
   }
-
   .term-item {
     background: #f0f7ff;
     border-radius: 8px;
     padding: 0.5rem 0.75rem;
   }
-
   .term-item .word {
     font-size: 0.9rem;
     font-weight: bold;
     color: #0a4a7a;
   }
-
   .term-item .meaning {
     font-size: 0.8rem;
     color: #555;
@@ -235,19 +196,61 @@
       <span class="card-num">1 of 6</span>
     </div>
     <div class="card-body">
-      <p>Hawaii is made up of <strong>8 main islands</strong> in the middle of the Pacific Ocean — about 2,400 miles from California. They were formed by a volcanic "hot spot" beneath the ocean floor that's still active today.</p>
-      <div class="islands-grid">
-        <div class="island-pill highlight">Oʻahu ★</div>
-        <div class="island-pill">Hawaiʻi (Big Island)</div>
-        <div class="island-pill">Maui</div>
-        <div class="island-pill">Kauaʻi</div>
-        <div class="island-pill">Molokaʻi</div>
-        <div class="island-pill">Lānaʻi</div>
-        <div class="island-pill">Niʻihau</div>
-        <div class="island-pill">Kahoʻolawe</div>
+      <p>Hawaii is made up of <strong>8 main islands</strong> in the middle of the Pacific Ocean — about 2,400 miles from California. They form a chain running from northwest to southeast, all created by a volcanic hot spot beneath the ocean floor.</p>
+
+      <!-- Island Chain SVG Map -->
+      <div class="map-wrap">
+        <svg viewBox="0 0 820 240" width="820" height="240" xmlns="http://www.w3.org/2000/svg" aria-label="Map of the 8 main Hawaiian islands">
+          <!-- Ocean background -->
+          <rect width="820" height="240" fill="#c8e6f5"/>
+
+          <!-- Wave texture suggestion -->
+          <text x="10" y="225" font-size="10" fill="#a8d6ea" font-family="sans-serif" opacity="0.6">Pacific Ocean</text>
+
+          <!-- Niihau (small, north-south oval) -->
+          <ellipse cx="58" cy="118" rx="12" ry="20" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
+          <text x="58" y="150" text-anchor="middle" font-size="10" fill="#1a3a2a" font-family="sans-serif">Niʻihau</text>
+
+          <!-- Kauai (round) -->
+          <ellipse cx="132" cy="116" rx="32" ry="30" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
+          <text x="132" y="158" text-anchor="middle" font-size="11" fill="#1a3a2a" font-family="sans-serif">Kauaʻi</text>
+
+          <!-- Oahu (HIGHLIGHTED - family island) -->
+          <ellipse cx="262" cy="120" rx="48" ry="36" fill="#0a4a7a" stroke="#083860" stroke-width="2"/>
+          <text x="262" y="168" text-anchor="middle" font-size="12" font-weight="bold" fill="#0a4a7a" font-family="sans-serif">Oʻahu ★</text>
+          <text x="262" y="181" text-anchor="middle" font-size="10" fill="#1a5a8a" font-family="sans-serif">family island</text>
+
+          <!-- Molokai (long narrow E-W) -->
+          <ellipse cx="383" cy="108" rx="42" ry="16" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
+          <text x="383" y="135" text-anchor="middle" font-size="10" fill="#1a3a2a" font-family="sans-serif">Molokaʻi</text>
+
+          <!-- Lanai -->
+          <ellipse cx="410" cy="150" rx="20" ry="18" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
+          <text x="410" y="182" text-anchor="middle" font-size="10" fill="#1a3a2a" font-family="sans-serif">Lānaʻi</text>
+
+          <!-- Kahoolawe (tiny) -->
+          <ellipse cx="448" cy="160" rx="11" ry="10" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
+          <text x="448" y="183" text-anchor="middle" font-size="9" fill="#1a3a2a" font-family="sans-serif">Kahoʻ.</text>
+
+          <!-- Maui (two-lobed: west + east Maui) -->
+          <ellipse cx="446" cy="98" rx="20" ry="24" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
+          <ellipse cx="480" cy="110" rx="36" ry="30" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
+          <text x="466" y="155" text-anchor="middle" font-size="12" fill="#1a3a2a" font-family="sans-serif">Maui</text>
+
+          <!-- Big Island of Hawaii (largest) -->
+          <ellipse cx="652" cy="128" rx="72" ry="70" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
+          <text x="652" y="130" text-anchor="middle" font-size="12" fill="#1a3a2a" font-family="sans-serif">Hawaiʻi</text>
+          <text x="652" y="147" text-anchor="middle" font-size="10" fill="#2a5a3a" font-family="sans-serif">(Big Island)</text>
+          <text x="652" y="215" text-anchor="middle" font-size="10" fill="#2a5a3a" font-family="sans-serif">←grandparents moved here</text>
+
+          <!-- Compass rose -->
+          <text x="790" y="20" text-anchor="middle" font-size="12" fill="#4a7a9a" font-family="sans-serif">N</text>
+          <line x1="790" y1="22" x2="790" y2="34" stroke="#4a7a9a" stroke-width="1.5"/>
+        </svg>
       </div>
-      <p>★ <strong>Oʻahu</strong> is home to Honolulu, the state capital — and where my family comes from.</p>
-      <div class="fun-fact">🤙 <strong>Fun fact:</strong> The Big Island is still growing! Lava from Kīlauea volcano keeps adding new land to the island's shoreline.</div>
+
+      <p>★ <strong>Oʻahu</strong> is home to Honolulu, the state capital. It's where my family comes from — and where my grandparents lived before moving to the Big Island.</p>
+      <div class="fun-fact">🌋 <strong>Fun fact:</strong> The Big Island is still growing! Lava from Kīlauea volcano keeps adding new land to the shoreline. It's the youngest island in the chain.</div>
     </div>
   </div>
 
@@ -259,9 +262,9 @@
       <span class="card-num">2 of 6</span>
     </div>
     <div class="card-body">
-      <p>The first Hawaiians were <strong>Polynesian voyagers</strong> who sailed thousands of miles across open ocean — with no GPS, no maps, just the stars, wind, and waves. They settled Hawaii around 300–600 CE.</p>
+      <p>The first Hawaiians were <strong>Polynesian voyagers</strong> who sailed thousands of miles across open ocean — with no GPS, no maps, just the stars, wind, and waves. They settled Hawaii around 300–600 CE, coming from islands like the Marquesas and Tahiti.</p>
       <p>By the time Europeans arrived in 1778, Hawaii had a rich culture with its own language, farming, music, and system of chiefs called <em>aliʻi</em>.</p>
-      <div class="fun-fact">🌟 <strong>Fun fact:</strong> Ancient Hawaiian navigators could read the ocean's temperature and color to know how far they were from land — even when they couldn't see it.</div>
+      <div class="fun-fact">🌟 <strong>Fun fact:</strong> Ancient Hawaiian navigators could read the ocean's temperature and color to know how far they were from land — even when they couldn't see it. They were some of the greatest sailors in history.</div>
     </div>
   </div>
 
@@ -274,8 +277,8 @@
     </div>
     <div class="card-body">
       <p><strong>Kamehameha I</strong> was born on the Big Island around 1758. He united all eight Hawaiian Islands under one ruler for the very first time — through battles, strategy, and smart alliances. He became the first King of Hawaiʻi around 1810.</p>
-      <p>He's remembered as one of the greatest leaders in Pacific history. His statue stands in front of the Hawaiʻi Supreme Court, and his birthday is still a state holiday.</p>
-      <div class="fun-fact">⚔️ <strong>Fun fact:</strong> Kamehameha was so strong as a young warrior, legend says he could move a 3,000-pound lava rock called the <em>Naha Stone</em> — something only the greatest chiefs could do.</div>
+      <p>He's remembered as one of the greatest leaders in Pacific history. His statue stands in front of the Hawaiʻi Supreme Court, and his birthday is still a state holiday every June 11th.</p>
+      <div class="fun-fact">⚔️ <strong>Fun fact:</strong> As a young warrior, legend says Kamehameha could move a 3,000-pound lava rock called the <em>Naha Stone</em> — something only the greatest chiefs were said to accomplish. He used it to prove his power.</div>
     </div>
   </div>
 
@@ -287,9 +290,9 @@
       <span class="card-num">4 of 6</span>
     </div>
     <div class="card-body">
-      <p><strong>Queen Liliʻuokalani</strong> was Hawaiʻi's only queen and its last monarch. Born in Honolulu in 1838, she became queen in 1891. In 1893, American businessmen with the help of U.S. Marines forced her to give up her throne to avoid a war.</p>
-      <p>She gave up power peacefully because she didn't want her people to get hurt. Hawaiʻi became a U.S. territory in 1898 and a state in 1959.</p>
-      <div class="fun-fact">🎵 <strong>Fun fact:</strong> She wrote over 160 songs — including <em>Aloha ʻOe</em>, still one of Hawaiʻi's most famous songs. She composed it as a farewell to the land she loved.</div>
+      <p><strong>Queen Liliʻuokalani</strong> was Hawaiʻi's only queen and its last monarch. Born in Honolulu on Oʻahu in 1838, she became queen in 1891. In 1893, American businessmen with the help of U.S. Marines forced her to give up her throne.</p>
+      <p>She gave up power peacefully because she didn't want her people to get hurt. Hawaiʻi became a U.S. territory in 1898 and finally the 50th state in 1959.</p>
+      <div class="fun-fact">🎵 <strong>Fun fact:</strong> She wrote over 160 songs — including <em>Aloha ʻOe</em>, still one of Hawaiʻi's most beloved songs. She composed it as a farewell to the land and people she loved.</div>
     </div>
   </div>
 
@@ -301,7 +304,45 @@
       <span class="card-num">5 of 6</span>
     </div>
     <div class="card-body">
-      <p>My Hawaiian roots go back <strong>10 generations</strong> — all the way to Kohala on the Big Island in the 1700s. My family's journey eventually brought them from Oʻahu to Washington State, where I was born.</p>
+      <p>My Hawaiian roots go back <strong>10 generations</strong> — traced to Kohala on the Big Island in the 1700s. My family's journey eventually brought them to Oʻahu, and then to Washington State, where I was born.</p>
+
+      <!-- Oahu Detail Map -->
+      <div class="map-wrap">
+        <svg viewBox="0 0 440 350" width="440" height="350" xmlns="http://www.w3.org/2000/svg" aria-label="Map of Oahu showing Waianae and Kahuku">
+          <!-- Ocean -->
+          <rect width="440" height="350" fill="#c8e6f5"/>
+
+          <!-- Oahu island outline (simplified polygon) -->
+          <polygon
+            points="290,48 364,104 384,184 360,246 302,294 240,316 168,316 100,300 56,246 38,196 44,134 100,76 192,50"
+            fill="#5aae7a" stroke="#2a7a4a" stroke-width="2.5"/>
+
+          <!-- Waianae Coast (west, Leonard's side) - subtle line hint -->
+          <line x1="38" y1="196" x2="44" y2="134" stroke="#2a7a4a" stroke-width="4" stroke-opacity="0.3"/>
+
+          <!-- WAIANAE PIN (Leonard - west coast, mid-island) -->
+          <circle cx="42" cy="196" r="10" fill="#e63946" stroke="white" stroke-width="2.5"/>
+          <text x="58" y="193" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#c00020">Waiʻanae</text>
+          <text x="58" y="209" font-family="sans-serif" font-size="11" fill="#555">Dad's hometown</text>
+
+          <!-- KAHUKU PIN (Halani - north shore) -->
+          <circle cx="290" cy="50" r="10" fill="#0a4a7a" stroke="white" stroke-width="2.5"/>
+          <text x="306" y="47" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#0a4a7a">Kahuku</text>
+          <text x="306" y="63" font-family="sans-serif" font-size="11" fill="#555">Mom's hometown</text>
+
+          <!-- Honolulu dot (reference) -->
+          <circle cx="234" cy="310" r="5" fill="#888" stroke="white" stroke-width="1.5"/>
+          <text x="234" y="336" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#666">Honolulu</text>
+
+          <!-- Compass -->
+          <text x="410" y="22" text-anchor="middle" font-size="13" fill="#4a7a9a" font-family="sans-serif" font-weight="bold">N</text>
+          <line x1="410" y1="25" x2="410" y2="40" stroke="#4a7a9a" stroke-width="2"/>
+
+          <!-- Island label -->
+          <text x="220" y="195" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#1a4a2a" opacity="0.5">Oʻahu</text>
+        </svg>
+      </div>
+
       <div class="family-tree">
         <div class="family-row">
           <span class="role">Grandparents</span>
@@ -309,9 +350,14 @@
           <span class="detail">Born &amp; raised on Oʻahu<br>→ Moved to Big Island</span>
         </div>
         <div class="family-row">
-          <span class="role">Parents</span>
-          <span class="name">Leonard & Halani Low</span>
-          <span class="detail">Born &amp; raised on Oʻahu<br>→ Moved to Washington</span>
+          <span class="role">Dad</span>
+          <span class="name">Leonard Low Jr.</span>
+          <span class="detail">Born &amp; raised in Waiʻanae, Oʻahu<br>→ Moved to Washington</span>
+        </div>
+        <div class="family-row">
+          <span class="role">Mom</span>
+          <span class="name">Halani Low</span>
+          <span class="detail">Raised in Kahuku, Oʻahu<br>→ Moved to Washington</span>
         </div>
         <div class="family-row" style="border-left-color: #c0392b;">
           <span class="role">Me</span>
@@ -319,7 +365,8 @@
           <span class="detail">Born in Renton, WA<br>Hawaiian at heart 🤙</span>
         </div>
       </div>
-      <div class="fun-fact">🌟 <strong>Fun fact:</strong> My name <strong>Laakea</strong> means "the bright light" in Hawaiian. Names carry meaning — they're a gift from your family's past.</div>
+
+      <div class="fun-fact">🌟 <strong>Fun fact:</strong> My name <strong>Laakea</strong> means "the bright light" in Hawaiian. Names carry meaning — they're a gift from your family's past to your future.</div>
     </div>
   </div>
 
@@ -365,7 +412,7 @@
           <div class="meaning">Sacred law / taboo</div>
         </div>
       </div>
-      <div class="fun-fact" style="margin-top:0.75rem;">🗣️ <strong>Fun fact:</strong> The Hawaiian alphabet has only 13 letters — 5 vowels and 8 consonants. Every word ends in a vowel!</div>
+      <div class="fun-fact" style="margin-top:0.75rem;">🗣️ <strong>Fun fact:</strong> The Hawaiian alphabet has only 13 letters — 5 vowels (a, e, i, o, u) and 8 consonants. Every single word ends in a vowel!</div>
     </div>
   </div>
 
