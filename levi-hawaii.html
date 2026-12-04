@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Hawaiian Heritage — Levi Low</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Georgia, serif;
+    background: #f5f0e8;
+    color: #1a1a1a;
+    line-height: 1.6;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0a4a7a 0%, #1a7a5a 100%);
+    color: white;
+    text-align: center;
+    padding: 2.5rem 1.5rem 2rem;
+  }
+
+  header .subtitle {
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 0.5rem;
+  }
+
+  header h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: normal;
+    margin-bottom: 0.4rem;
+  }
+
+  header .byline {
+    font-size: 1rem;
+    opacity: 0.8;
+    font-style: italic;
+  }
+
+  .sections {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem 0.75rem;
+    border-bottom: 1px solid #eee;
+  }
+
+  .card-icon { font-size: 1.5rem; line-height: 1; }
+
+  .card-header h2 {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #0a4a7a;
+  }
+
+  .card-header .card-num {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: #aaa;
+    font-style: italic;
+  }
+
+  .card-body {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .card-body p {
+    font-size: 0.95rem;
+    color: #333;
+    margin-bottom: 0.65rem;
+  }
+
+  .card-body p:last-child { margin-bottom: 0; }
+
+  .card-body ul {
+    margin: 0.5rem 0 0.65rem 1.25rem;
+    font-size: 0.95rem;
+    color: #333;
+  }
+
+  .card-body ul li { margin-bottom: 0.35rem; }
+
+  /* Islands grid */
+  .islands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+  }
+
+  .island-pill {
+    background: #e8f4f0;
+    border: 1px solid #b0d8cc;
+    border-radius: 20px;
+    padding: 0.4rem 0.75rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #1a5a44;
+  }
+
+  .island-pill.highlight {
+    background: #0a4a7a;
+    border-color: #0a4a7a;
+    color: white;
+    font-weight: bold;
+  }
+
+  /* Fun fact box */
+  .fun-fact {
+    background: #fff8e6;
+    border: 1px solid #f0d080;
+    border-radius: 8px;
+    padding: 0.65rem 1rem;
+    margin-top: 0.75rem;
+    font-size: 0.88rem;
+    color: #5a4000;
+  }
+
+  .fun-fact strong { color: #c07000; }
+
+  /* Family rows */
+  .family-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+  }
+
+  .family-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: #f8f4ee;
+    border-radius: 8px;
+    border-left: 3px solid #0a4a7a;
+  }
+
+  .family-row .role {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #888;
+    min-width: 90px;
+  }
+
+  .family-row .name {
+    font-size: 0.9rem;
+    color: #1a1a1a;
+    font-weight: bold;
+  }
+
+  .family-row .detail {
+    font-size: 0.8rem;
+    color: #666;
+    margin-left: auto;
+    text-align: right;
+  }
+
+  /* Key terms */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .term-item {
+    background: #f0f7ff;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .term-item .word {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #0a4a7a;
+  }
+
+  .term-item .meaning {
+    font-size: 0.8rem;
+    color: #555;
+    margin-top: 0.1rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    font-size: 0.75rem;
+    color: #aaa;
+  }
+
+  @media (max-width: 480px) {
+    .family-row { flex-wrap: wrap; }
+    .family-row .detail { margin-left: 0; text-align: left; }
+    .terms-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">Class Presentation</div>
+  <h1>🌺 My Hawaiian Heritage</h1>
+  <div class="byline">Levi Laakea Leen Kamahao Low</div>
+</header>
+
+<div class="sections">
+
+  <!-- 1: The Islands -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">🏝️</span>
+      <h2>The Hawaiian Islands</h2>
+      <span class="card-num">1 of 6</span>
+    </div>
+    <div class="card-body">
+      <p>Hawaii is made up of <strong>8 main islands</strong> in the middle of the Pacific Ocean — about 2,400 miles from California. They were formed by a volcanic "hot spot" beneath the ocean floor that's still active today.</p>
+      <div class="islands-grid">
+        <div class="island-pill highlight">Oʻahu ★</div>
+        <div class="island-pill">Hawaiʻi (Big Island)</div>
+        <div class="island-pill">Maui</div>
+        <div class="island-pill">Kauaʻi</div>
+        <div class="island-pill">Molokaʻi</div>
+        <div class="island-pill">Lānaʻi</div>
+        <div class="island-pill">Niʻihau</div>
+        <div class="island-pill">Kahoʻolawe</div>
+      </div>
+      <p>★ <strong>Oʻahu</strong> is home to Honolulu, the state capital — and where my family comes from.</p>
+      <div class="fun-fact">🤙 <strong>Fun fact:</strong> The Big Island is still growing! Lava from Kīlauea volcano keeps adding new land to the island's shoreline.</div>
+    </div>
+  </div>
+
+  <!-- 2: Origins -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">⛵</span>
+      <h2>Origins: The First Hawaiians</h2>
+      <span class="card-num">2 of 6</span>
+    </div>
+    <div class="card-body">
+      <p>The first Hawaiians were <strong>Polynesian voyagers</strong> who sailed thousands of miles across open ocean — with no GPS, no maps, just the stars, wind, and waves. They settled Hawaii around 300–600 CE.</p>
+      <p>By the time Europeans arrived in 1778, Hawaii had a rich culture with its own language, farming, music, and system of chiefs called <em>aliʻi</em>.</p>
+      <div class="fun-fact">🌟 <strong>Fun fact:</strong> Ancient Hawaiian navigators could read the ocean's temperature and color to know how far they were from land — even when they couldn't see it.</div>
+    </div>
+  </div>
+
+  <!-- 3: Kamehameha I -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">👑</span>
+      <h2>King Kamehameha I — First Monarch</h2>
+      <span class="card-num">3 of 6</span>
+    </div>
+    <div class="card-body">
+      <p><strong>Kamehameha I</strong> was born on the Big Island around 1758. He united all eight Hawaiian Islands under one ruler for the very first time — through battles, strategy, and smart alliances. He became the first King of Hawaiʻi around 1810.</p>
+      <p>He's remembered as one of the greatest leaders in Pacific history. His statue stands in front of the Hawaiʻi Supreme Court, and his birthday is still a state holiday.</p>
+      <div class="fun-fact">⚔️ <strong>Fun fact:</strong> Kamehameha was so strong as a young warrior, legend says he could move a 3,000-pound lava rock called the <em>Naha Stone</em> — something only the greatest chiefs could do.</div>
+    </div>
+  </div>
+
+  <!-- 4: Liliuokalani -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">🌸</span>
+      <h2>Queen Liliʻuokalani — Last Monarch</h2>
+      <span class="card-num">4 of 6</span>
+    </div>
+    <div class="card-body">
+      <p><strong>Queen Liliʻuokalani</strong> was Hawaiʻi's only queen and its last monarch. Born in Honolulu in 1838, she became queen in 1891. In 1893, American businessmen with the help of U.S. Marines forced her to give up her throne to avoid a war.</p>
+      <p>She gave up power peacefully because she didn't want her people to get hurt. Hawaiʻi became a U.S. territory in 1898 and a state in 1959.</p>
+      <div class="fun-fact">🎵 <strong>Fun fact:</strong> She wrote over 160 songs — including <em>Aloha ʻOe</em>, still one of Hawaiʻi's most famous songs. She composed it as a farewell to the land she loved.</div>
+    </div>
+  </div>
+
+  <!-- 5: My Family -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">🌺</span>
+      <h2>My Family's Story</h2>
+      <span class="card-num">5 of 6</span>
+    </div>
+    <div class="card-body">
+      <p>My Hawaiian roots go back <strong>10 generations</strong> — all the way to Kohala on the Big Island in the 1700s. My family's journey eventually brought them from Oʻahu to Washington State, where I was born.</p>
+      <div class="family-tree">
+        <div class="family-row">
+          <span class="role">Grandparents</span>
+          <span class="name">Leonard & Rowena Low</span>
+          <span class="detail">Born &amp; raised on Oʻahu<br>→ Moved to Big Island</span>
+        </div>
+        <div class="family-row">
+          <span class="role">Parents</span>
+          <span class="name">Leonard & Halani Low</span>
+          <span class="detail">Born &amp; raised on Oʻahu<br>→ Moved to Washington</span>
+        </div>
+        <div class="family-row" style="border-left-color: #c0392b;">
+          <span class="role">Me</span>
+          <span class="name">Levi Laakea Low</span>
+          <span class="detail">Born in Renton, WA<br>Hawaiian at heart 🤙</span>
+        </div>
+      </div>
+      <div class="fun-fact">🌟 <strong>Fun fact:</strong> My name <strong>Laakea</strong> means "the bright light" in Hawaiian. Names carry meaning — they're a gift from your family's past.</div>
+    </div>
+  </div>
+
+  <!-- 6: Key Words -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">📖</span>
+      <h2>Key Hawaiian Words</h2>
+      <span class="card-num">6 of 6</span>
+    </div>
+    <div class="card-body">
+      <div class="terms-grid">
+        <div class="term-item">
+          <div class="word">Aloha</div>
+          <div class="meaning">Love, peace, hello & goodbye</div>
+        </div>
+        <div class="term-item">
+          <div class="word">Mahalo</div>
+          <div class="meaning">Thank you</div>
+        </div>
+        <div class="term-item">
+          <div class="word">Aliʻi</div>
+          <div class="meaning">Hawaiian royalty / chief</div>
+        </div>
+        <div class="term-item">
+          <div class="word">Moʻokūʻauhau</div>
+          <div class="meaning">Genealogy / family lineage</div>
+        </div>
+        <div class="term-item">
+          <div class="word">ʻOhana</div>
+          <div class="meaning">Family</div>
+        </div>
+        <div class="term-item">
+          <div class="word">Mana</div>
+          <div class="meaning">Spiritual power</div>
+        </div>
+        <div class="term-item">
+          <div class="word">Heiau</div>
+          <div class="meaning">Sacred temple</div>
+        </div>
+        <div class="term-item">
+          <div class="word">Kapu</div>
+          <div class="meaning">Sacred law / taboo</div>
+        </div>
+      </div>
+      <div class="fun-fact" style="margin-top:0.75rem;">🗣️ <strong>Fun fact:</strong> The Hawaiian alphabet has only 13 letters — 5 vowels and 8 consonants. Every word ends in a vowel!</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Made with aloha for Levi Laakea Low · 2026
+</footer>
+
+</body>
+</html>
