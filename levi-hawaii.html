@@ -90,6 +90,10 @@
   .culture-intro { font-size: .93rem; color: #444; padding: .5rem 0 .75rem; }
   .culture-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   @media (max-width: 520px) { .culture-grid { grid-template-columns: 1fr; } }
+  .c-card-wide { grid-column: 1 / -1; }
+  .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .9rem; margin-top: .6rem; }
+  .tool-item { font-size: .82rem; color: #444; line-height: 1.5; background: #f8f4ee; border-radius: 6px; padding: .4rem .6rem; }
+  .tool-item strong { color: #0a4a7a; }
 
   .c-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
   /* Photo-topped culture card */
@@ -121,7 +125,7 @@
   <div class="subtitle">Class Presentation</div>
   <h1>🌺 My Hawaiian Heritage</h1>
   <div class="byline">Levi Laakea Leen Kamahao Low</div>
-  <div class="version">v1.2 · Dec 3, 2026</div>
+  <div class="version">v1.3 · Dec 3, 2026</div>
 </header>
 
 <nav class="tab-nav">
@@ -305,15 +309,14 @@
 <div id="culture" class="tab-content">
 <div class="sections">
 
-  <p class="culture-intro">For my class assignment <em>"Top 10 Items of My Culture,"</em> I chose these things that connect me to my Hawaiian heritage — in my own words.</p>
+  <p class="culture-intro">For my class assignment on Hawaiian culture, I chose these things that connect me to my heritage — in my own words.</p>
 
   <div class="culture-grid">
 
     <!-- 1: Spam Musubi -->
     <div class="c-card">
       <div class="c-photo-wrap">
-        <img src="img/spam-musubi.jpg"
-          class="c-photo" alt="Spam musubi" loading="lazy">
+        <img src="img/spam-musubi.jpg" class="c-photo" alt="Spam musubi" loading="lazy">
         <span class="c-num-abs">#1</span>
       </div>
       <div class="c-body">
@@ -323,25 +326,11 @@
       </div>
     </div>
 
-    <!-- 2: Family Photo (personal — emoji) -->
-    <div class="c-card">
-      <div class="c-top" style="background:#e6f0ff;">
-        <span class="c-emoji">👨‍👩‍👧‍👦</span>
-        <span class="c-num" style="background:#2563eb;">#2</span>
-      </div>
-      <div class="c-body">
-        <div class="c-name">Family Photo</div>
-        <div class="c-reason">"Hawaiians value family A LOT"</div>
-        <div class="c-desc">ʻOhana is the center of Hawaiian life. We look after each other and keep our stories alive — all the way back 10 generations in our family.</div>
-      </div>
-    </div>
-
-    <!-- 3: Kalua Pig -->
+    <!-- 2: Kalua Pig -->
     <div class="c-card">
       <div class="c-photo-wrap">
-        <img src="img/kalua-pig.jpg"
-          class="c-photo" alt="Kalua pig" loading="lazy">
-        <span class="c-num-abs">#3</span>
+        <img src="img/kalua-pig.jpg" class="c-photo" alt="Kalua pig" loading="lazy">
+        <span class="c-num-abs">#2</span>
       </div>
       <div class="c-body">
         <div class="c-name">Kalua Pig</div>
@@ -350,12 +339,11 @@
       </div>
     </div>
 
-    <!-- 4: Imu -->
+    <!-- 3: Imu -->
     <div class="c-card">
       <div class="c-photo-wrap">
-        <img src="img/imu.jpg"
-          class="c-photo" alt="Preparing Hawaiian imu" loading="lazy">
-        <span class="c-num-abs">#4</span>
+        <img src="img/imu.jpg" class="c-photo" alt="Preparing Hawaiian imu" loading="lazy">
+        <span class="c-num-abs">#3</span>
       </div>
       <div class="c-body">
         <div class="c-name">Imu — The Underground Oven</div>
@@ -364,51 +352,57 @@
       </div>
     </div>
 
-    <!-- 5: Manapua -->
+    <!-- 4: Manapua -->
     <div class="c-card">
       <div class="c-photo-wrap">
-        <img src="img/manapua.jpg"
-          class="c-photo" alt="Manapua" loading="lazy">
-        <span class="c-num-abs">#5</span>
+        <img src="img/manapua.jpg" class="c-photo" alt="Manapua" loading="lazy">
+        <span class="c-num-abs">#4</span>
       </div>
       <div class="c-body">
         <div class="c-name">Manapua</div>
-        <div class="c-desc">Hawaii's version of char siu bao — a fluffy steamed bun filled with sweet roasted pork. Brought by Chinese plantation workers and adopted as a local staple. Found at every bakery and food truck on the island.</div>
+        <div class="c-desc">Hawaii's version of char siu bao — a fluffy steamed bun filled with sweet roasted pork. Brought by Chinese plantation workers and adopted as a local staple.</div>
       </div>
     </div>
 
-    <!-- 6: Map of Islands (emoji) -->
-    <div class="c-card">
-      <div class="c-top" style="background:#e6f8ff;">
-        <span class="c-emoji">🗺️</span>
-        <span class="c-num" style="background:#0284c7;">#6</span>
+    <!-- 5: Map of Islands — full-width with Leaflet chain map -->
+    <div class="c-card c-card-wide">
+      <div class="c-photo-wrap" style="position:relative;">
+        <div id="chain-map-c" style="height:280px;"></div>
+        <span class="c-num-abs">#5</span>
       </div>
       <div class="c-body">
         <div class="c-name">Map of the Islands</div>
-        <div class="c-desc">8 main islands, each with its own story. This is home. Across four of these islands — Oʻahu, Kauaʻi, Maui, and the Big Island — our family has roots.</div>
+        <div class="c-desc">8 main islands in a chain created by a volcanic hot spot. <strong>Niʻihau · Kauaʻi · Oʻahu · Molokaʻi · Lānaʻi · Maui · Kahoʻolawe · Hawaiʻi.</strong> My family has roots on four of them.</div>
       </div>
     </div>
 
-    <!-- 7: Hawaiian Weapons -->
-    <div class="c-card">
-      <div class="c-photo-wrap">
-        <img src="img/leiomano.jpg"
-          class="c-photo" alt="Leiomano — Hawaiian shark tooth club" loading="lazy">
-        <span class="c-num-abs">#7</span>
+    <!-- 6: Hawaiian Tools — full-width with 2 photos + 4-tool grid -->
+    <div class="c-card c-card-wide">
+      <div class="c-photo-wrap" style="position:relative;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+          <img src="img/leiomano.jpg"
+            style="width:100%;height:200px;object-fit:cover;display:block;" alt="Leiomano — Hawaiian shark tooth club" loading="lazy">
+          <img src="img/makau.jpg"
+            style="width:100%;height:200px;object-fit:cover;display:block;" alt="Making Hawaiian fishhooks, makau" loading="lazy">
+        </div>
+        <span class="c-num-abs">#6</span>
       </div>
       <div class="c-body">
-        <div class="c-name">Hawaiian Weapons</div>
-        <div class="c-desc">The <strong>leiomano</strong> — a club edged with shark teeth — was one of the most feared Hawaiian weapons. Warriors trained from youth. Skill and strength were signs of honor and discipline.</div>
+        <div class="c-name">Hawaiian Tools</div>
+        <div class="tool-grid">
+          <div class="tool-item"><strong>Leiomano</strong> — Shark tooth club; razor-sharp mano (shark) teeth bound to a wooden handle. Used by warriors in close combat.</div>
+          <div class="tool-item"><strong>Makau</strong> — Bone fishhook; shaped from bone, shell, or coral. Fishing was central to survival — the makau was a prized possession.</div>
+          <div class="tool-item"><strong>ʻŌʻŌ</strong> — Digging stick; a hardwood pole used to break soil and plant kalo (taro) in loʻi paddies. The most important farming tool in Hawaiʻi.</div>
+          <div class="tool-item"><strong>Hoe</strong> — Canoe paddle; essential for navigating between islands, fishing far offshore, and trade. Hawaiians were masterful on the ocean.</div>
+        </div>
       </div>
     </div>
 
-    <!-- 8: Brother Iz -->
+    <!-- 7: Brother Iz -->
     <div class="c-card">
       <div class="c-photo-wrap">
-        <img src="img/iz.jpg"
-          class="c-photo" alt="Israel Kamakawiwoole (Brother Iz)" loading="lazy"
-          style="object-position: top;">
-        <span class="c-num-abs">#8</span>
+        <img src="img/iz.jpg" class="c-photo" alt="Israel Kamakawiwoole (Brother Iz)" loading="lazy" style="object-position:top;">
+        <span class="c-num-abs">#7</span>
       </div>
       <div class="c-body">
         <div class="c-name">Brother Iz</div>
@@ -416,11 +410,11 @@
       </div>
     </div>
 
-    <!-- 9: MBDTF (emoji — album art is copyrighted) -->
+    <!-- 8: MBDTF (emoji — album art is copyrighted) -->
     <div class="c-card">
       <div class="c-top" style="background:#f5f0ff;">
         <span class="c-emoji">🎧</span>
-        <span class="c-num" style="background:#9333ea;">#9</span>
+        <span class="c-num" style="background:#9333ea;">#8</span>
       </div>
       <div class="c-body">
         <div class="c-name">MBDTF — Kanye West</div>
@@ -428,7 +422,7 @@
       </div>
     </div>
 
-    <!-- 10: King & Queen (dual portrait) -->
+    <!-- 9: King & Queen (dual portrait) -->
     <div class="c-card">
       <div class="c-photo-wrap">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
@@ -437,11 +431,11 @@
           <img src="img/liliuokalani.jpg"
             style="width:100%;height:160px;object-fit:cover;object-position:top;display:block;" alt="Queen Liliuokalani" loading="lazy">
         </div>
-        <span class="c-num-abs">#10</span>
+        <span class="c-num-abs">#9</span>
       </div>
       <div class="c-body">
         <div class="c-name">King Kamehameha &amp; Queen Liliʻuokalani</div>
-        <div class="c-desc">The first and last Hawaiian monarchs. <strong>Kamehameha</strong> united the islands; <strong>Liliʻuokalani</strong> stood for her people with dignity until the very end. Two of the most important figures in all of Hawaiian history.</div>
+        <div class="c-desc">The first and last Hawaiian monarchs. <strong>Kamehameha</strong> united the islands; <strong>Liliʻuokalani</strong> stood for her people with dignity until the very end.</div>
       </div>
     </div>
 
@@ -449,7 +443,7 @@
 </div>
 </div><!-- /culture tab -->
 
-<footer>Made with aloha for Levi Laakea Low · v1.2 · Dec 3, 2026</footer>
+<footer>Made with aloha for Levi Laakea Low · v1.3 · Dec 3, 2026</footer>
 
 <script>
 // Tab switching
@@ -461,8 +455,13 @@ function showTab(id, btn) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (id === 'heritage') {
     setTimeout(function() {
-      [window._oahuMap, window._kauaiMap, window._mauiMap, window._bigIslandMap]
+      [window._oahuMap, window._kauaiMap, window._mauiMap, window._bigIslandMap, window._chainMap]
         .forEach(function(m) { if (m) m.invalidateSize(); });
+    }, 100);
+  }
+  if (id === 'culture') {
+    setTimeout(function() {
+      if (window._chainMapC) window._chainMapC.invalidateSize();
     }, 100);
   }
 }
@@ -493,10 +492,17 @@ function addDots(map, locs, icon) {
   });
 }
 
-// === ISLAND CHAIN MAP ===
+// === ISLAND CHAIN MAP (Heritage tab) ===
 (function() {
   var map = L.map('chain-map', { scrollWheelZoom: false, tap: false }).setView([20.8, -157.5], 7);
   window._chainMap = map;
+  satTiles().addTo(map);
+})();
+
+// === ISLAND CHAIN MAP (Culture tab) ===
+(function() {
+  var map = L.map('chain-map-c', { scrollWheelZoom: false, tap: false }).setView([20.8, -157.5], 7);
+  window._chainMapC = map;
   satTiles().addTo(map);
 })();
 
