@@ -6,171 +6,98 @@
 <title>My Hawaiian Heritage — Levi Low</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: Georgia, serif;
-    background: #f5f0e8;
-    color: #1a1a1a;
-    line-height: 1.6;
-  }
+  body { font-family: Georgia, serif; background: #f5f0e8; color: #1a1a1a; line-height: 1.6; }
 
   header {
     background: linear-gradient(135deg, #0a4a7a 0%, #1a7a5a 100%);
-    color: white;
-    text-align: center;
-    padding: 2.5rem 1.5rem 2rem;
+    color: white; text-align: center; padding: 2rem 1.5rem 1.5rem;
   }
-  header .subtitle {
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    opacity: 0.75;
-    margin-bottom: 0.5rem;
-  }
-  header h1 {
-    font-size: clamp(1.8rem, 5vw, 2.8rem);
-    font-weight: normal;
-    margin-bottom: 0.4rem;
-  }
-  header .byline {
-    font-size: 1rem;
-    opacity: 0.8;
-    font-style: italic;
-  }
+  header .subtitle { font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; opacity: .7; margin-bottom: .4rem; }
+  header h1 { font-size: clamp(1.6rem,5vw,2.6rem); font-weight: normal; margin-bottom: .3rem; }
+  header .byline { font-size: .95rem; opacity: .75; font-style: italic; }
 
-  .sections {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 1.5rem 1rem 3rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+  /* TAB NAV */
+  .tab-nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; border-bottom: 2px solid #d0c8b8;
+    background: #f5f0e8;
   }
+  .tab-btn {
+    flex: 1; padding: .7rem .5rem; border: none; background: transparent;
+    font-size: 1rem; font-family: Georgia, serif; cursor: pointer;
+    border-bottom: 3px solid transparent; color: #666; transition: all .2s;
+  }
+  .tab-btn.active { color: #0a4a7a; border-bottom-color: #0a4a7a; font-weight: bold; background: white; }
+  .tab-btn:hover:not(.active) { background: #ede8e0; }
 
-  .card {
-    background: white;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  }
-  .card-header {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 1rem 1.25rem 0.75rem;
-    border-bottom: 1px solid #eee;
-  }
-  .card-icon { font-size: 1.5rem; line-height: 1; }
-  .card-header h2 {
-    font-size: 1.1rem;
-    font-weight: bold;
-    color: #0a4a7a;
-  }
-  .card-header .card-num {
-    margin-left: auto;
-    font-size: 0.75rem;
-    color: #aaa;
-    font-style: italic;
-  }
-  .card-body {
-    padding: 1rem 1.25rem 1.25rem;
-  }
-  .card-body p {
-    font-size: 0.95rem;
-    color: #333;
-    margin-bottom: 0.65rem;
-  }
+  /* TAB CONTENT */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* SHARED SECTION WRAPPER */
+  .sections { max-width: 720px; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: flex; flex-direction: column; gap: 1.1rem; }
+
+  /* CARDS */
+  .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .card-header { display: flex; align-items: center; gap: .75rem; padding: .9rem 1.25rem .7rem; border-bottom: 1px solid #eee; }
+  .card-icon { font-size: 1.4rem; line-height: 1; }
+  .card-header h2 { font-size: 1.05rem; font-weight: bold; color: #0a4a7a; }
+  .card-header .card-num { margin-left: auto; font-size: .72rem; color: #aaa; font-style: italic; }
+  .card-body { padding: .9rem 1.25rem 1.1rem; }
+  .card-body p { font-size: .93rem; color: #333; margin-bottom: .6rem; }
   .card-body p:last-child { margin-bottom: 0; }
-  .card-body ul {
-    margin: 0.5rem 0 0.65rem 1.25rem;
-    font-size: 0.95rem;
-    color: #333;
-  }
-  .card-body ul li { margin-bottom: 0.35rem; }
 
-  .map-wrap {
-    width: 100%;
-    overflow-x: auto;
-    margin: 0.75rem 0;
-    border-radius: 8px;
-    background: #c8e6f5;
-  }
-  .map-wrap svg { display: block; }
+  /* MAPS */
+  .map-wrap { width: 100%; overflow-x: auto; margin: .7rem 0; border-radius: 8px; background: #c8e6f5; }
+  .map-wrap svg { display: block; width: 100%; height: auto; }
+  .map-wrap iframe { display: block; width: 100%; border: none; border-radius: 8px; }
+  .map-credit { font-size: .7rem; color: #aaa; margin-top: .2rem; }
+  .map-credit a { color: #aaa; }
 
-  .fun-fact {
-    background: #fff8e6;
-    border: 1px solid #f0d080;
-    border-radius: 8px;
-    padding: 0.65rem 1rem;
-    margin-top: 0.75rem;
-    font-size: 0.88rem;
-    color: #5a4000;
-  }
+  .map-legend { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin-top: .4rem; font-size: .8rem; color: #555; }
+  .map-legend span { display: flex; align-items: center; gap: .3rem; }
+  .leg-star { font-size: 1rem; color: #FFD700; line-height: 1; text-shadow: 0 0 1px #c08000; }
+  .dot-fam { width: 8px; height: 8px; border-radius: 50%; background: #e08060; display: inline-block; }
+
+  /* ISLANDS SIDE-BY-SIDE */
+  .island-section { margin-bottom: 1rem; }
+  .island-section:last-child { margin-bottom: 0; }
+  .island-section h3 { font-size: .93rem; font-weight: bold; color: #0a4a7a; margin-bottom: .4rem; }
+  .islands-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  @media (max-width: 500px) { .islands-row { grid-template-columns: 1fr; } }
+
+  /* FUN FACT */
+  .fun-fact { background: #fff8e6; border: 1px solid #f0d080; border-radius: 8px; padding: .6rem .9rem; margin-top: .7rem; font-size: .86rem; color: #5a4000; }
   .fun-fact strong { color: #c07000; }
 
-  .family-tree {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin: 0.75rem 0;
-  }
-  .family-row {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.5rem 0.75rem;
-    background: #f8f4ee;
-    border-radius: 8px;
-    border-left: 3px solid #0a4a7a;
-  }
-  .family-row .role {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #888;
-    min-width: 90px;
-  }
-  .family-row .name {
-    font-size: 0.9rem;
-    color: #1a1a1a;
-    font-weight: bold;
-  }
-  .family-row .detail {
-    font-size: 0.8rem;
-    color: #666;
-    margin-left: auto;
-    text-align: right;
-  }
+  /* FAMILY TREE */
+  .family-tree { display: flex; flex-direction: column; gap: .45rem; margin: .75rem 0; }
+  .family-row { display: flex; align-items: center; gap: .75rem; padding: .45rem .75rem; background: #f8f4ee; border-radius: 8px; border-left: 3px solid #0a4a7a; }
+  .family-row .role { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: #888; min-width: 90px; }
+  .family-row .name { font-size: .88rem; color: #1a1a1a; font-weight: bold; }
+  .family-row .detail { font-size: .78rem; color: #666; margin-left: auto; text-align: right; }
 
-  .terms-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
-  }
-  .term-item {
-    background: #f0f7ff;
-    border-radius: 8px;
-    padding: 0.5rem 0.75rem;
-  }
-  .term-item .word {
-    font-size: 0.9rem;
-    font-weight: bold;
-    color: #0a4a7a;
-  }
-  .term-item .meaning {
-    font-size: 0.8rem;
-    color: #555;
-    margin-top: 0.1rem;
-  }
+  /* KEY TERMS */
+  .terms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin-top: .5rem; }
+  .term-item { background: #f0f7ff; border-radius: 8px; padding: .45rem .7rem; }
+  .term-item .word { font-size: .88rem; font-weight: bold; color: #0a4a7a; }
+  .term-item .meaning { font-size: .78rem; color: #555; margin-top: .05rem; }
 
-  footer {
-    text-align: center;
-    padding: 1.5rem 1rem;
-    font-size: 0.75rem;
-    color: #aaa;
-  }
+  /* ===== CULTURE TAB ===== */
+  .culture-intro { font-size: .93rem; color: #444; padding: .5rem 0 .75rem; }
+  .culture-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 520px) { .culture-grid { grid-template-columns: 1fr; } }
 
+  .c-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .c-top { text-align: center; padding: 1.1rem .5rem .7rem; }
+  .c-emoji { font-size: 3.4rem; line-height: 1; display: block; margin-bottom: .4rem; }
+  .c-num { display: inline-block; background: rgba(0,0,0,.12); color: white; font-size: .7rem; font-weight: bold; border-radius: 20px; padding: .1rem .5rem; font-family: sans-serif; }
+  .c-body { padding: .7rem .85rem .9rem; }
+  .c-name { font-size: .95rem; font-weight: bold; color: #1a1a1a; margin-bottom: .35rem; }
+  .c-reason { font-size: .8rem; color: #5a4000; font-style: italic; background: #fff8e6; border-left: 3px solid #f0d080; padding: .3rem .55rem; margin-bottom: .4rem; border-radius: 0 4px 4px 0; }
+  .c-desc { font-size: .82rem; color: #444; line-height: 1.5; }
+
+  footer { text-align: center; padding: 1.5rem 1rem; font-size: .72rem; color: #aaa; }
   @media (max-width: 480px) {
     .family-row { flex-wrap: wrap; }
     .family-row .detail { margin-left: 0; text-align: left; }
@@ -186,71 +113,32 @@
   <div class="byline">Levi Laakea Leen Kamahao Low</div>
 </header>
 
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('heritage',this)">🏝️ My Heritage</button>
+  <button class="tab-btn" onclick="showTab('culture',this)">🌺 My Culture</button>
+</nav>
+
+<!-- ===================== HERITAGE TAB ===================== -->
+<div id="heritage" class="tab-content active">
 <div class="sections">
 
-  <!-- 1: The Islands -->
+  <!-- 1: Islands -->
   <div class="card">
     <div class="card-header">
       <span class="card-icon">🏝️</span>
       <h2>The Hawaiian Islands</h2>
-      <span class="card-num">1 of 6</span>
+      <span class="card-num">1 of 7</span>
     </div>
     <div class="card-body">
-      <p>Hawaii is made up of <strong>8 main islands</strong> in the middle of the Pacific Ocean — about 2,400 miles from California. They form a chain running from northwest to southeast, all created by a volcanic hot spot beneath the ocean floor.</p>
-
-      <!-- Island Chain SVG Map -->
+      <p>Hawaii is made up of <strong>8 main islands</strong> in the North Pacific, about 2,400 miles from California. They form a chain created by a volcanic hot spot still active today. My family has roots on <strong>four of them</strong>.</p>
       <div class="map-wrap">
-        <svg viewBox="0 0 820 240" width="820" height="240" xmlns="http://www.w3.org/2000/svg" aria-label="Map of the 8 main Hawaiian islands">
-          <!-- Ocean background -->
-          <rect width="820" height="240" fill="#c8e6f5"/>
-
-          <!-- Wave texture suggestion -->
-          <text x="10" y="225" font-size="10" fill="#a8d6ea" font-family="sans-serif" opacity="0.6">Pacific Ocean</text>
-
-          <!-- Niihau (small, north-south oval) -->
-          <ellipse cx="58" cy="118" rx="12" ry="20" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
-          <text x="58" y="150" text-anchor="middle" font-size="10" fill="#1a3a2a" font-family="sans-serif">Niʻihau</text>
-
-          <!-- Kauai (round) -->
-          <ellipse cx="132" cy="116" rx="32" ry="30" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
-          <text x="132" y="158" text-anchor="middle" font-size="11" fill="#1a3a2a" font-family="sans-serif">Kauaʻi</text>
-
-          <!-- Oahu (HIGHLIGHTED - family island) -->
-          <ellipse cx="262" cy="120" rx="48" ry="36" fill="#0a4a7a" stroke="#083860" stroke-width="2"/>
-          <text x="262" y="168" text-anchor="middle" font-size="12" font-weight="bold" fill="#0a4a7a" font-family="sans-serif">Oʻahu ★</text>
-          <text x="262" y="181" text-anchor="middle" font-size="10" fill="#1a5a8a" font-family="sans-serif">family island</text>
-
-          <!-- Molokai (long narrow E-W) -->
-          <ellipse cx="383" cy="108" rx="42" ry="16" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
-          <text x="383" y="135" text-anchor="middle" font-size="10" fill="#1a3a2a" font-family="sans-serif">Molokaʻi</text>
-
-          <!-- Lanai -->
-          <ellipse cx="410" cy="150" rx="20" ry="18" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
-          <text x="410" y="182" text-anchor="middle" font-size="10" fill="#1a3a2a" font-family="sans-serif">Lānaʻi</text>
-
-          <!-- Kahoolawe (tiny) -->
-          <ellipse cx="448" cy="160" rx="11" ry="10" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
-          <text x="448" y="183" text-anchor="middle" font-size="9" fill="#1a3a2a" font-family="sans-serif">Kahoʻ.</text>
-
-          <!-- Maui (two-lobed: west + east Maui) -->
-          <ellipse cx="446" cy="98" rx="20" ry="24" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
-          <ellipse cx="480" cy="110" rx="36" ry="30" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
-          <text x="466" y="155" text-anchor="middle" font-size="12" fill="#1a3a2a" font-family="sans-serif">Maui</text>
-
-          <!-- Big Island of Hawaii (largest) -->
-          <ellipse cx="652" cy="128" rx="72" ry="70" fill="#5aae7a" stroke="#2a7a4a" stroke-width="1.5"/>
-          <text x="652" y="130" text-anchor="middle" font-size="12" fill="#1a3a2a" font-family="sans-serif">Hawaiʻi</text>
-          <text x="652" y="147" text-anchor="middle" font-size="10" fill="#2a5a3a" font-family="sans-serif">(Big Island)</text>
-          <text x="652" y="215" text-anchor="middle" font-size="10" fill="#2a5a3a" font-family="sans-serif">←grandparents moved here</text>
-
-          <!-- Compass rose -->
-          <text x="790" y="20" text-anchor="middle" font-size="12" fill="#4a7a9a" font-family="sans-serif">N</text>
-          <line x1="790" y1="22" x2="790" y2="34" stroke="#4a7a9a" stroke-width="1.5"/>
-        </svg>
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-160.5%2C18.8%2C-154.7%2C22.4&layer=mapnik"
+          height="260" title="Hawaiian island chain map" loading="lazy"></iframe>
       </div>
-
-      <p>★ <strong>Oʻahu</strong> is home to Honolulu, the state capital. It's where my family comes from — and where my grandparents lived before moving to the Big Island.</p>
-      <div class="fun-fact">🌋 <strong>Fun fact:</strong> The Big Island is still growing! Lava from Kīlauea volcano keeps adding new land to the shoreline. It's the youngest island in the chain.</div>
+      <p class="map-credit">Map © <a href="https://openstreetmap.org">OpenStreetMap</a> contributors</p>
+      <p>Islands (NW → SE): <strong>Niʻihau · Kauaʻi · Oʻahu · Molokaʻi · Lānaʻi · Maui · Kahoʻolawe · Hawaiʻi</strong>. My family is on Oʻahu, Kauaʻi, Maui, and the Big Island of Hawaiʻi.</p>
+      <div class="fun-fact">🌋 <strong>Fun fact:</strong> The Big Island is still growing — Kīlauea volcano keeps adding new lava to the shoreline. It's the youngest AND largest island in the chain.</div>
     </div>
   </div>
 
@@ -259,26 +147,26 @@
     <div class="card-header">
       <span class="card-icon">⛵</span>
       <h2>Origins: The First Hawaiians</h2>
-      <span class="card-num">2 of 6</span>
+      <span class="card-num">2 of 7</span>
     </div>
     <div class="card-body">
-      <p>The first Hawaiians were <strong>Polynesian voyagers</strong> who sailed thousands of miles across open ocean — with no GPS, no maps, just the stars, wind, and waves. They settled Hawaii around 300–600 CE, coming from islands like the Marquesas and Tahiti.</p>
+      <p>The first Hawaiians were <strong>Polynesian voyagers</strong> who sailed thousands of miles across open ocean — with no GPS, no maps, just the stars, wind, and waves. They settled Hawaii around 300–600 CE from islands like the Marquesas and Tahiti.</p>
       <p>By the time Europeans arrived in 1778, Hawaii had a rich culture with its own language, farming, music, and system of chiefs called <em>aliʻi</em>.</p>
-      <div class="fun-fact">🌟 <strong>Fun fact:</strong> Ancient Hawaiian navigators could read the ocean's temperature and color to know how far they were from land — even when they couldn't see it. They were some of the greatest sailors in history.</div>
+      <div class="fun-fact">🌟 <strong>Fun fact:</strong> Ancient Hawaiian navigators could read the ocean's temperature and color to know how far they were from land — even without seeing it. Among the greatest sailors in history.</div>
     </div>
   </div>
 
-  <!-- 3: Kamehameha I -->
+  <!-- 3: Kamehameha -->
   <div class="card">
     <div class="card-header">
       <span class="card-icon">👑</span>
       <h2>King Kamehameha I — First Monarch</h2>
-      <span class="card-num">3 of 6</span>
+      <span class="card-num">3 of 7</span>
     </div>
     <div class="card-body">
-      <p><strong>Kamehameha I</strong> was born on the Big Island around 1758. He united all eight Hawaiian Islands under one ruler for the very first time — through battles, strategy, and smart alliances. He became the first King of Hawaiʻi around 1810.</p>
-      <p>He's remembered as one of the greatest leaders in Pacific history. His statue stands in front of the Hawaiʻi Supreme Court, and his birthday is still a state holiday every June 11th.</p>
-      <div class="fun-fact">⚔️ <strong>Fun fact:</strong> As a young warrior, legend says Kamehameha could move a 3,000-pound lava rock called the <em>Naha Stone</em> — something only the greatest chiefs were said to accomplish. He used it to prove his power.</div>
+      <p><strong>Kamehameha I</strong> was born on the Big Island around 1758. He united all eight Hawaiian Islands under one ruler for the first time — through battles, strategy, and smart alliances. He became the first King of Hawaiʻi around 1810.</p>
+      <p>His statue stands in front of the Hawaiʻi Supreme Court, and June 11th is still a state holiday in his honor.</p>
+      <div class="fun-fact">⚔️ <strong>Fun fact:</strong> Legend says young Kamehameha moved a 3,000-pound lava rock called the <em>Naha Stone</em> — something only the greatest chiefs could do. He used it to prove his power.</div>
     </div>
   </div>
 
@@ -287,140 +175,393 @@
     <div class="card-header">
       <span class="card-icon">🌸</span>
       <h2>Queen Liliʻuokalani — Last Monarch</h2>
-      <span class="card-num">4 of 6</span>
+      <span class="card-num">4 of 7</span>
     </div>
     <div class="card-body">
-      <p><strong>Queen Liliʻuokalani</strong> was Hawaiʻi's only queen and its last monarch. Born in Honolulu on Oʻahu in 1838, she became queen in 1891. In 1893, American businessmen with the help of U.S. Marines forced her to give up her throne.</p>
-      <p>She gave up power peacefully because she didn't want her people to get hurt. Hawaiʻi became a U.S. territory in 1898 and finally the 50th state in 1959.</p>
-      <div class="fun-fact">🎵 <strong>Fun fact:</strong> She wrote over 160 songs — including <em>Aloha ʻOe</em>, still one of Hawaiʻi's most beloved songs. She composed it as a farewell to the land and people she loved.</div>
+      <p><strong>Queen Liliʻuokalani</strong> was Hawaiʻi's only queen and its last monarch. Born in Honolulu in 1838, she became queen in 1891. In 1893, American businessmen with U.S. Marine support forced her to give up her throne to avoid war and bloodshed.</p>
+      <p>Hawaiʻi became a U.S. territory in 1898 and the 50th state in 1959.</p>
+      <div class="fun-fact">🎵 <strong>Fun fact:</strong> She wrote over 160 songs, including <em>Aloha ʻOe</em> — still one of Hawaiʻi's most beloved songs. She composed it as a farewell to the land she loved.</div>
     </div>
   </div>
 
-  <!-- 5: My Family -->
+  <!-- 5: My Family (Oahu — 12 locations, yellow stars) -->
   <div class="card">
     <div class="card-header">
       <span class="card-icon">🌺</span>
       <h2>My Family's Story</h2>
-      <span class="card-num">5 of 6</span>
+      <span class="card-num">5 of 7</span>
     </div>
     <div class="card-body">
-      <p>My Hawaiian roots go back <strong>10 generations</strong> — traced to Kohala on the Big Island in the 1700s. My family's journey eventually brought them to Oʻahu, and then to Washington State, where I was born.</p>
+      <p>My Hawaiian roots go back <strong>10 generations</strong> — traced to Kohala on the Big Island in the 1700s. My family settled across Oʻahu from the leeward coast all the way to the windward side.</p>
 
-      <!-- Oahu Detail Map -->
       <div class="map-wrap">
-        <svg viewBox="0 0 440 350" width="440" height="350" xmlns="http://www.w3.org/2000/svg" aria-label="Map of Oahu showing Waianae and Kahuku">
-          <!-- Ocean -->
-          <rect width="440" height="350" fill="#c8e6f5"/>
+        <svg viewBox="0 0 540 420" xmlns="http://www.w3.org/2000/svg">
+          <rect width="540" height="420" fill="#c8e6f5"/>
 
-          <!-- Oahu island outline (simplified polygon) -->
-          <polygon
-            points="290,48 364,104 384,184 360,246 302,294 240,316 168,316 100,300 56,246 38,196 44,134 100,76 192,50"
+          <!-- Oahu outline -->
+          <polygon points="335,48 420,118 445,208 416,276 348,330 272,355 190,355 113,338 63,278 43,222 50,148 113,84 220,50"
             fill="#5aae7a" stroke="#2a7a4a" stroke-width="2.5"/>
 
-          <!-- Waianae Coast (west, Leonard's side) - subtle line hint -->
-          <line x1="38" y1="196" x2="44" y2="134" stroke="#2a7a4a" stroke-width="4" stroke-opacity="0.3"/>
+          <!-- === FAMILY DOTS (coral, r=5) === -->
+          <circle cx="46" cy="186" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
+          <text x="58" y="190" font-size="10" font-family="sans-serif" fill="#3a1a0a">Makaha</text>
 
-          <!-- WAIANAE PIN (Leonard - west coast, mid-island) -->
-          <circle cx="42" cy="196" r="10" fill="#e63946" stroke="white" stroke-width="2.5"/>
-          <text x="58" y="193" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#c00020">Waiʻanae</text>
-          <text x="58" y="209" font-family="sans-serif" font-size="11" fill="#555">Dad's hometown</text>
+          <circle cx="58" cy="258" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
+          <text x="70" y="262" font-size="10" font-family="sans-serif" fill="#3a1a0a">Nānākuli</text>
 
-          <!-- KAHUKU PIN (Halani - north shore) -->
-          <circle cx="290" cy="50" r="10" fill="#0a4a7a" stroke="white" stroke-width="2.5"/>
-          <text x="306" y="47" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#0a4a7a">Kahuku</text>
-          <text x="306" y="63" font-family="sans-serif" font-size="11" fill="#555">Mom's hometown</text>
+          <circle cx="102" cy="328" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
+          <text x="114" y="332" font-size="10" font-family="sans-serif" fill="#3a1a0a">Kapolei</text>
 
-          <!-- Honolulu dot (reference) -->
-          <circle cx="234" cy="310" r="5" fill="#888" stroke="white" stroke-width="1.5"/>
-          <text x="234" y="336" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#666">Honolulu</text>
+          <circle cx="152" cy="313" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
+          <text x="164" y="311" font-size="10" font-family="sans-serif" fill="#3a1a0a">Waikele</text>
+
+          <circle cx="165" cy="276" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
+          <text x="176" y="273" font-size="10" font-family="sans-serif" fill="#3a1a0a">Kunia</text>
+
+          <circle cx="200" cy="238" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
+          <text x="212" y="242" font-size="10" font-family="sans-serif" fill="#3a1a0a">Wahiawā</text>
+
+          <circle cx="183" cy="343" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
+          <text x="183" y="332" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#3a1a0a">Pearl City</text>
+
+          <circle cx="258" cy="349" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
+          <text x="258" y="368" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#3a1a0a">Honolulu</text>
+
+          <circle cx="285" cy="336" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
+          <text x="298" y="332" font-size="10" font-family="sans-serif" fill="#3a1a0a">Mānoa</text>
+
+          <circle cx="405" cy="182" r="5" fill="#e08060" stroke="white" stroke-width="1.5"/>
+          <text x="400" y="179" text-anchor="end" font-size="10" font-family="sans-serif" fill="#3a1a0a">Kāneʻohe</text>
+
+          <!-- === YELLOW STARS — parents' hometowns === -->
+
+          <!-- WAIANAE (Dad / Leonard) -->
+          <text x="43" y="225" font-size="24" text-anchor="middle" dominant-baseline="central"
+            fill="#FFD700" stroke="#c08000" stroke-width="0.7" font-family="sans-serif">★</text>
+          <text x="62" y="221" font-size="12" font-weight="bold" font-family="sans-serif" fill="#7a5000">Waiʻanae</text>
+          <text x="62" y="236" font-size="10" font-family="sans-serif" fill="#7a5000" font-style="italic">Dad's hometown</text>
+
+          <!-- KAHUKU (Mom / Halani) -->
+          <text x="335" y="52" font-size="24" text-anchor="middle" dominant-baseline="central"
+            fill="#FFD700" stroke="#c08000" stroke-width="0.7" font-family="sans-serif">★</text>
+          <text x="352" y="48" font-size="12" font-weight="bold" font-family="sans-serif" fill="#7a5000">Kahuku</text>
+          <text x="352" y="63" font-size="10" font-family="sans-serif" fill="#7a5000" font-style="italic">Mom's hometown</text>
 
           <!-- Compass -->
-          <text x="410" y="22" text-anchor="middle" font-size="13" fill="#4a7a9a" font-family="sans-serif" font-weight="bold">N</text>
-          <line x1="410" y1="25" x2="410" y2="40" stroke="#4a7a9a" stroke-width="2"/>
+          <text x="510" y="18" text-anchor="middle" font-size="13" fill="#4a7a9a" font-family="sans-serif" font-weight="bold">N</text>
+          <line x1="510" y1="20" x2="510" y2="34" stroke="#4a7a9a" stroke-width="2"/>
 
-          <!-- Island label -->
-          <text x="220" y="195" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#1a4a2a" opacity="0.5">Oʻahu</text>
+          <!-- Island label (subtle) -->
+          <text x="300" y="210" text-anchor="middle" font-size="14" fill="#1a4a2a" font-family="Georgia,serif" opacity=".2">Oʻahu</text>
         </svg>
       </div>
 
-      <div class="family-tree">
+      <div class="map-legend">
+        <span><span class="leg-star">★</span> Dad's hometown (Waiʻanae)</span>
+        <span><span class="leg-star">★</span> Mom's hometown (Kahuku)</span>
+        <span><span class="dot-fam"></span> Other family</span>
+      </div>
+
+      <div class="family-tree" style="margin-top:.85rem;">
         <div class="family-row">
           <span class="role">Grandparents</span>
           <span class="name">Leonard & Rowena Low</span>
-          <span class="detail">Born &amp; raised on Oʻahu<br>→ Moved to Big Island</span>
+          <span class="detail">Oʻahu → moved to Big Island</span>
         </div>
         <div class="family-row">
           <span class="role">Dad</span>
           <span class="name">Leonard Low Jr.</span>
-          <span class="detail">Born &amp; raised in Waiʻanae, Oʻahu<br>→ Moved to Washington</span>
+          <span class="detail">Raised in Waiʻanae, Oʻahu<br>→ moved to Washington</span>
         </div>
         <div class="family-row">
           <span class="role">Mom</span>
           <span class="name">Halani Low</span>
-          <span class="detail">Raised in Kahuku, Oʻahu<br>→ Moved to Washington</span>
+          <span class="detail">Raised in Kahuku, Oʻahu<br>→ moved to Washington</span>
         </div>
-        <div class="family-row" style="border-left-color: #c0392b;">
+        <div class="family-row" style="border-left-color:#c0392b;">
           <span class="role">Me</span>
           <span class="name">Levi Laakea Low</span>
-          <span class="detail">Born in Renton, WA<br>Hawaiian at heart 🤙</span>
+          <span class="detail">Born in Renton, WA 🤙</span>
         </div>
       </div>
-
-      <div class="fun-fact">🌟 <strong>Fun fact:</strong> My name <strong>Laakea</strong> means "the bright light" in Hawaiian. Names carry meaning — they're a gift from your family's past to your future.</div>
+      <div class="fun-fact">🌟 <strong>Fun fact:</strong> My name <strong>Laakea</strong> means "the bright light" in Hawaiian — a gift from your family's past to your future.</div>
     </div>
   </div>
 
-  <!-- 6: Key Words -->
+  <!-- 6: ʻOhana Across the Islands -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">🗺️</span>
+      <h2>ʻOhana Across the Islands</h2>
+      <span class="card-num">6 of 7</span>
+    </div>
+    <div class="card-body">
+      <p>Our ʻohana doesn't stop at Oʻahu — we have family on <strong>Kauaʻi, Maui, and the Big Island</strong> too.</p>
+
+      <div class="islands-row">
+        <!-- KAUAI -->
+        <div class="island-section">
+          <h3>🌿 Kauaʻi (4 towns)</h3>
+          <div class="map-wrap">
+            <svg viewBox="0 0 300 272" xmlns="http://www.w3.org/2000/svg">
+              <rect width="300" height="272" fill="#c8e6f5"/>
+              <polygon points="148,24 196,38 236,70 258,118 258,165 236,208 196,236 148,248 102,236 62,208 42,165 42,118 62,70 102,38"
+                fill="#5aae7a" stroke="#2a7a4a" stroke-width="2"/>
+              <!-- Kapa'a (east) -->
+              <circle cx="244" cy="128" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
+              <text x="238" y="125" text-anchor="end" font-size="10" font-family="sans-serif" fill="#3a1a0a">Kapaʻa</text>
+              <!-- Lihue (SE) -->
+              <circle cx="246" cy="162" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
+              <text x="240" y="159" text-anchor="end" font-size="10" font-family="sans-serif" fill="#3a1a0a">Līhuʻe</text>
+              <!-- Koloa (south) -->
+              <circle cx="192" cy="230" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
+              <text x="192" y="220" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#3a1a0a">Kōloa</text>
+              <!-- Waimea (SW) -->
+              <circle cx="58" cy="190" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
+              <text x="74" y="194" font-size="10" font-family="sans-serif" fill="#3a1a0a">Waimea</text>
+              <text x="150" y="140" text-anchor="middle" font-size="13" fill="#1a4a2a" font-family="Georgia,serif" opacity=".25">Kauaʻi</text>
+              <text x="280" y="16" text-anchor="middle" font-size="11" fill="#4a7a9a" font-family="sans-serif">N</text>
+              <line x1="280" y1="18" x2="280" y2="28" stroke="#4a7a9a" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- MAUI -->
+        <div class="island-section">
+          <h3>🌺 Maui (4 towns)</h3>
+          <div class="map-wrap">
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
+              <rect width="420" height="300" fill="#c8e6f5"/>
+              <!-- West Maui lobe -->
+              <polygon points="58,78 92,42 138,38 174,62 182,108 170,152 140,172 108,182 78,172 52,148 42,112"
+                fill="#5aae7a" stroke="#2a7a4a" stroke-width="2"/>
+              <!-- East Maui lobe (Haleakala) -->
+              <polygon points="178,100 224,62 270,48 318,52 362,78 390,122 392,172 368,218 328,252 282,268 236,264 192,246 174,210 165,162 178,118"
+                fill="#5aae7a" stroke="#2a7a4a" stroke-width="2"/>
+              <!-- Lahaina (NW west Maui) -->
+              <circle cx="47" cy="100" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
+              <text x="62" y="104" font-size="10" font-family="sans-serif" fill="#3a1a0a">Lāhainā</text>
+              <!-- Waiehu (north, near isthmus) -->
+              <circle cx="182" cy="82" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
+              <text x="197" y="80" font-size="10" font-family="sans-serif" fill="#3a1a0a">Waiehu</text>
+              <!-- Kahului (isthmus/airport) -->
+              <circle cx="220" cy="118" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
+              <text x="234" y="122" font-size="10" font-family="sans-serif" fill="#3a1a0a">Kahului</text>
+              <!-- Kihei (south coast) -->
+              <circle cx="216" cy="188" r="6" fill="#e08060" stroke="white" stroke-width="1.5"/>
+              <text x="230" y="192" font-size="10" font-family="sans-serif" fill="#3a1a0a">Kīhei</text>
+              <text x="284" y="162" text-anchor="middle" font-size="13" fill="#1a4a2a" font-family="Georgia,serif" opacity=".25">Maui</text>
+              <text x="400" y="16" text-anchor="middle" font-size="11" fill="#4a7a9a" font-family="sans-serif">N</text>
+              <line x1="400" y1="18" x2="400" y2="28" stroke="#4a7a9a" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- BIG ISLAND full width -->
+      <div class="island-section">
+        <h3>🌋 Hawaiʻi — Big Island (3 towns)</h3>
+        <div class="map-wrap">
+          <svg viewBox="0 0 500 390" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="390" fill="#c8e6f5"/>
+            <polygon points="248,20 332,48 390,122 418,200 406,282 358,342 288,378 212,378 142,342 94,282 82,200 110,122 168,48"
+              fill="#5aae7a" stroke="#2a7a4a" stroke-width="2.5"/>
+            <!-- Waimea (north central interior) -->
+            <circle cx="270" cy="112" r="7" fill="#e08060" stroke="white" stroke-width="2"/>
+            <text x="284" y="116" font-size="11" font-family="sans-serif" fill="#3a1a0a">Waimea</text>
+            <!-- Hilo (east coast) -->
+            <circle cx="402" cy="210" r="7" fill="#e08060" stroke="white" stroke-width="2"/>
+            <text x="396" y="207" text-anchor="end" font-size="11" font-family="sans-serif" fill="#3a1a0a">Hilo</text>
+            <!-- Kona (west coast) -->
+            <circle cx="92" cy="215" r="7" fill="#e08060" stroke="white" stroke-width="2"/>
+            <text x="108" y="219" font-size="11" font-family="sans-serif" fill="#3a1a0a">Kona</text>
+            <!-- Grandparents callout -->
+            <rect x="168" y="192" width="164" height="40" rx="6" fill="white" fill-opacity=".8" stroke="#2a7a4a" stroke-width="1"/>
+            <text x="250" y="208" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#0a4a7a" font-weight="bold">Grandparents moved here</text>
+            <text x="250" y="224" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#444">Leonard Sr. &amp; Rowena Low</text>
+            <text x="250" y="300" text-anchor="middle" font-size="14" fill="#1a4a2a" font-family="Georgia,serif" opacity=".2">Hawaiʻi</text>
+            <text x="475" y="20" text-anchor="middle" font-size="13" fill="#4a7a9a" font-family="sans-serif" font-weight="bold">N</text>
+            <line x1="475" y1="22" x2="475" y2="36" stroke="#4a7a9a" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="fun-fact">🤙 <strong>Fun fact:</strong> No matter which Hawaiian island you're on, you're never more than about 30 miles from the ocean — which is why the sea is so central to Hawaiian culture, food, and identity.</div>
+    </div>
+  </div>
+
+  <!-- 7: Key Words -->
   <div class="card">
     <div class="card-header">
       <span class="card-icon">📖</span>
       <h2>Key Hawaiian Words</h2>
-      <span class="card-num">6 of 6</span>
+      <span class="card-num">7 of 7</span>
     </div>
     <div class="card-body">
       <div class="terms-grid">
-        <div class="term-item">
-          <div class="word">Aloha</div>
-          <div class="meaning">Love, peace, hello & goodbye</div>
-        </div>
-        <div class="term-item">
-          <div class="word">Mahalo</div>
-          <div class="meaning">Thank you</div>
-        </div>
-        <div class="term-item">
-          <div class="word">Aliʻi</div>
-          <div class="meaning">Hawaiian royalty / chief</div>
-        </div>
-        <div class="term-item">
-          <div class="word">Moʻokūʻauhau</div>
-          <div class="meaning">Genealogy / family lineage</div>
-        </div>
-        <div class="term-item">
-          <div class="word">ʻOhana</div>
-          <div class="meaning">Family</div>
-        </div>
-        <div class="term-item">
-          <div class="word">Mana</div>
-          <div class="meaning">Spiritual power</div>
-        </div>
-        <div class="term-item">
-          <div class="word">Heiau</div>
-          <div class="meaning">Sacred temple</div>
-        </div>
-        <div class="term-item">
-          <div class="word">Kapu</div>
-          <div class="meaning">Sacred law / taboo</div>
-        </div>
+        <div class="term-item"><div class="word">Aloha</div><div class="meaning">Love, peace, hello & goodbye</div></div>
+        <div class="term-item"><div class="word">Mahalo</div><div class="meaning">Thank you</div></div>
+        <div class="term-item"><div class="word">Aliʻi</div><div class="meaning">Hawaiian royalty / chief</div></div>
+        <div class="term-item"><div class="word">Moʻokūʻauhau</div><div class="meaning">Genealogy / family lineage</div></div>
+        <div class="term-item"><div class="word">ʻOhana</div><div class="meaning">Family</div></div>
+        <div class="term-item"><div class="word">Mana</div><div class="meaning">Spiritual power</div></div>
+        <div class="term-item"><div class="word">Heiau</div><div class="meaning">Sacred temple</div></div>
+        <div class="term-item"><div class="word">Kapu</div><div class="meaning">Sacred law / taboo</div></div>
       </div>
-      <div class="fun-fact" style="margin-top:0.75rem;">🗣️ <strong>Fun fact:</strong> The Hawaiian alphabet has only 13 letters — 5 vowels (a, e, i, o, u) and 8 consonants. Every single word ends in a vowel!</div>
+      <div class="fun-fact" style="margin-top:.7rem;">🗣️ <strong>Fun fact:</strong> The Hawaiian alphabet has only 13 letters — 5 vowels and 8 consonants. Every single word ends in a vowel!</div>
     </div>
   </div>
 
-</div>
+</div><!-- /sections -->
+</div><!-- /heritage tab -->
 
-<footer>
-  Made with aloha for Levi Laakea Low · 2026
-</footer>
 
+<!-- ===================== CULTURE TAB ===================== -->
+<div id="culture" class="tab-content">
+<div class="sections">
+
+  <p class="culture-intro">For my class assignment <em>"Top 10 Items of My Culture,"</em> I chose these things that connect me to my Hawaiian heritage — in my own words.</p>
+
+  <div class="culture-grid">
+
+    <!-- 1: Spam Musubi -->
+    <div class="c-card">
+      <div class="c-top" style="background:#ffe8e8;">
+        <span class="c-emoji">🍙</span>
+        <span class="c-num" style="background:#c0392b;">#1</span>
+      </div>
+      <div class="c-body">
+        <div class="c-name">Spam Musubi</div>
+        <div class="c-reason">"Cultural food I love with all my heart"</div>
+        <div class="c-desc">Rice, Spam, and nori (seaweed) wrapped together. It's everywhere in Hawaiʻi — gas stations, lunch boxes, family parties. Simple, local, and delicious.</div>
+      </div>
+    </div>
+
+    <!-- 2: Family Photo -->
+    <div class="c-card">
+      <div class="c-top" style="background:#e6f0ff;">
+        <span class="c-emoji">👨‍👩‍👧‍👦</span>
+        <span class="c-num" style="background:#2563eb;">#2</span>
+      </div>
+      <div class="c-body">
+        <div class="c-name">Family Photo</div>
+        <div class="c-reason">"Hawaiians value family A LOT"</div>
+        <div class="c-desc">ʻOhana is the center of Hawaiian life. We look after each other and keep our stories alive across generations — all the way back 10 generations in our family.</div>
+      </div>
+    </div>
+
+    <!-- 3: Kalua Pig -->
+    <div class="c-card">
+      <div class="c-top" style="background:#fff4e6;">
+        <span class="c-emoji">🐷</span>
+        <span class="c-num" style="background:#d97706;">#3</span>
+      </div>
+      <div class="c-body">
+        <div class="c-name">Kalua Pig</div>
+        <div class="c-reason">"Cultural food I think is mild but very cultural"</div>
+        <div class="c-desc">Slow-cooked pulled pork — the centerpiece of every Hawaiian luau. The flavors come from hours of cooking underground in a pit called an imu.</div>
+      </div>
+    </div>
+
+    <!-- 4: Imu (Pig Ritual) -->
+    <div class="c-card">
+      <div class="c-top" style="background:#fff0e0;">
+        <span class="c-emoji">🔥</span>
+        <span class="c-num" style="background:#ea580c;">#4</span>
+      </div>
+      <div class="c-body">
+        <div class="c-name">Imu — The Underground Oven</div>
+        <div class="c-reason">"Pig ritual thing"</div>
+        <div class="c-desc">A pit dug in the ground, lined with hot lava rocks and banana leaves. The whole pig cooks inside for 6–8 hours. Opening the imu is a ceremony and a celebration.</div>
+      </div>
+    </div>
+
+    <!-- 5: Banana -->
+    <div class="c-card">
+      <div class="c-top" style="background:#fffbe6;">
+        <span class="c-emoji">🍌</span>
+        <span class="c-num" style="background:#ca8a04;">#5</span>
+      </div>
+      <div class="c-body">
+        <div class="c-name">Banana (Maiʻa)</div>
+        <div class="c-desc">Bananas were brought to Hawaiʻi by the first Polynesian settlers over 1,000 years ago. Used in cooking, healing, and offerings — they're woven into daily Hawaiian life.</div>
+      </div>
+    </div>
+
+    <!-- 6: Map of Islands -->
+    <div class="c-card">
+      <div class="c-top" style="background:#e6f8ff;">
+        <span class="c-emoji">🗺️</span>
+        <span class="c-num" style="background:#0284c7;">#6</span>
+      </div>
+      <div class="c-body">
+        <div class="c-name">Map of the Islands</div>
+        <div class="c-desc">8 main islands, each with its own story. This is home. Across four of these islands — Oʻahu, Kauaʻi, Maui, and the Big Island — our family has roots.</div>
+      </div>
+    </div>
+
+    <!-- 7: Hawaiian Weapons -->
+    <div class="c-card">
+      <div class="c-top" style="background:#f0ffe8;">
+        <span class="c-emoji">⚔️</span>
+        <span class="c-num" style="background:#16a34a;">#7</span>
+      </div>
+      <div class="c-body">
+        <div class="c-name">Hawaiian Weapons</div>
+        <div class="c-desc">Traditional weapons include the <strong>leiomano</strong> (shark-tooth club), <strong>ihe</strong> (spear), and <strong>newa</strong> (war club). Warriors trained from youth — skill was a sign of honor and discipline.</div>
+      </div>
+    </div>
+
+    <!-- 8: Brother Iz -->
+    <div class="c-card">
+      <div class="c-top" style="background:#f0f0ff;">
+        <span class="c-emoji">🎸</span>
+        <span class="c-num" style="background:#7c3aed;">#8</span>
+      </div>
+      <div class="c-body">
+        <div class="c-name">Brother Iz</div>
+        <div class="c-desc"><strong>Israel Kamakawiwoʻole</strong> — beloved Hawaiian musician. His gentle voice and ukulele made Hawaiian music famous worldwide. His version of <em>Somewhere Over the Rainbow</em> is iconic. He represented Hawaiian pride and aloha.</div>
+      </div>
+    </div>
+
+    <!-- 9: Hawaiian Music Album -->
+    <div class="c-card">
+      <div class="c-top" style="background:#f5f0ff;">
+        <span class="c-emoji">🎵</span>
+        <span class="c-num" style="background:#9333ea;">#9</span>
+      </div>
+      <div class="c-body">
+        <div class="c-name">Hawaiian Music Album</div>
+        <div class="c-desc">Hawaiian music — from slack-key guitar to ukulele — carries the stories, history, and spirit of the islands. Groups like the Makaha Sons (from Waiʻanae!) kept traditional Hawaiian music alive for generations.</div>
+      </div>
+    </div>
+
+    <!-- 10: Kamehameha & Liliuokalani -->
+    <div class="c-card">
+      <div class="c-top" style="background:#fff8e6;">
+        <span class="c-emoji">👑</span>
+        <span class="c-num" style="background:#b45309;">#10</span>
+      </div>
+      <div class="c-body">
+        <div class="c-name">King Kamehameha &amp; Queen Liliʻuokalani</div>
+        <div class="c-desc">The first and last Hawaiian monarchs. <strong>Kamehameha</strong> united the islands; <strong>Liliʻuokalani</strong> stood for her people with dignity until the very end. Two of the most important figures in all of Hawaiian history.</div>
+      </div>
+    </div>
+
+  </div><!-- /culture-grid -->
+</div><!-- /sections -->
+</div><!-- /culture tab -->
+
+<footer>Made with aloha for Levi Laakea Low · 2026</footer>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
 </body>
 </html>
